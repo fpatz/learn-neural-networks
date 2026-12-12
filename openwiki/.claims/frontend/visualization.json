@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7df1a4588b49c0b6039eff7b3d10514514ec92e46562b3f890cca09cf61142d2",
+  "claims": [
+    {
+      "id": "claim_19d0c6cd06694a2b8c077e64a17e47e7",
+      "statement": "Each page loads a single ES-module entrypoint: js/main.js for index.html, js/text/main.js for text.html and js/corpus/main.js for corpus.html.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/corpus.html#L134-L134",
+          "version": "repo-lines-v1:sha256:6e5b0d166f4a7f73285487f399195ee5d298e8db80bf2f81897bc3f9dff2386e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU1YjBkMTY2ZjRhN2Y3MzI4NTQ4N2YzOTkxOTVlZTVkMjk4ZThkYjgwYmYyZjgxODk3YmMzZjlkZmYyMzg2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU1YjBkMTY2ZjRhN2Y3MzI4NTQ4N2YzOTkxOTVlZTVkMjk4ZThkYjgwYmYyZjgxODk3YmMzZjlkZmYyMzg2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA2ODkxZmIyOTkyNmM0ZTEwMmYxOTQzMGYxZDgyMWYwOTRmM2RjZTg4ZWZlYmIxMjJiZGQ1YjkxY2E4ODQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJlZDU0ZWRjNDJmYmJiYzM2OTg4YjJhMTg0YjY3ZTQ5NTY4YmU0ODA3ODMyNTM4YmE5YjdlZGRhNTM3NDRkOCJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/index.html#L184-L184",
+          "version": "repo-lines-v1:sha256:31d16f0121212b8ebb73d257b4b67a7b53b8e27a3b09aa3ec7a49dcf21d16a1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFkMTZmMDEyMTIxMmI4ZWJiNzNkMjU3YjRiNjdhN2I1M2I4ZTI3YTNiMDlhYTNlYzdhNDlkY2YyMWQxNmExYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFkMTZmMDEyMTIxMmI4ZWJiNzNkMjU3YjRiNjdhN2I1M2I4ZTI3YTNiMDlhYTNlYzdhNDlkY2YyMWQxNmExYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA2ODkxZmIyOTkyNmM0ZTEwMmYxOTQzMGYxZDgyMWYwOTRmM2RjZTg4ZWZlYmIxMjJiZGQ1YjkxY2E4ODQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJlZDU0ZWRjNDJmYmJiYzM2OTg4YjJhMTg0YjY3ZTQ5NTY4YmU0ODA3ODMyNTM4YmE5YjdlZGRhNTM3NDRkOCJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/text.html#L145-L145",
+          "version": "repo-lines-v1:sha256:4e2f08bd3a185dcdb588e09437029a95f829dfc61fcc35ecf8e8d122a3bd0981:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyZjA4YmQzYTE4NWRjZGI1ODhlMDk0MzcwMjlhOTVmODI5ZGZjNjFmY2MzNWVjZjhlOGQxMjJhM2JkMDk4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyZjA4YmQzYTE4NWRjZGI1ODhlMDk0MzcwMjlhOTVmODI5ZGZjNjFmY2MzNWVjZjhlOGQxMjJhM2JkMDk4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA2ODkxZmIyOTkyNmM0ZTEwMmYxOTQzMGYxZDgyMWYwOTRmM2RjZTg4ZWZlYmIxMjJiZGQ1YjkxY2E4ODQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJlZDU0ZWRjNDJmYmJiYzM2OTg4YjJhMTg0YjY3ZTQ5NTY4YmU0ODA3ODMyNTM4YmE5YjdlZGRhNTM3NDRkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3e9909b685f42ce9503e7ba3268f332",
+      "statement": "js/main.js defines its own copies of api, h, setRichText, fmt, sleep and nextFrame instead of importing them from common.js, which the text and corpus pages import.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/common.js#L1-L41",
+          "version": "repo-lines-v1:sha256:0014751519d08fb5facdecd97ab7e8cce08a304ee7c55f27ba55f9c21e1f3687:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMjA3OTBiNTk5MjYzMDMwNzFmMmI2OWI3NmQ2MGIwYzQ4YWI1NjM0ZjY0MmM5YWQ5ZDQ1MTI0NTQyYTQxMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OWRhYzdhYWFlMTJhMDQ3YTZjZmEwZDVmM2YwNTgwMDQ1MDhiMWM1OTA4MDI4N2NmMDQ2YzA3NWVhYTNjZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/main.js#L1-L42",
+          "version": "repo-lines-v1:sha256:a7c1a13bd8824c20b2b1da950f6b33ab47c2e033466c3fc538222e9ca9a4184f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMTM0ODM2YjZjODAwMmVmNzc4NDZkZDFkZjkxYTA3MTc1ZTY1ODJlMmEwZmUzN2Y4ZjQyZTUxZWQ5Y2Q1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZjZmZGQ5YmIzYmQzOWI1ZTUwNDIyYTc5NjdjMmI3ZGNjYzQzZjUxYjdiOGQ3Y2UyYWJmZTZmMjE0YTkwZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNmY2ZTgxZGU1ZWM3ODhhMTk2NjRlODY4MTVmNTFkNWFjYjY0OTFlZjJkMGExZWUwZWZhNGE3MzczYTBiNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46c4201bea894e19bca64b2892d6306d",
+      "statement": "Animator cancellation works by token: cancel() increments a counter, and running tweens reject with Cancelled when the token has changed. Pause checkpoints wait on ui.waitNext() when pausing is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/animator.js#L35-L81",
+          "version": "repo-lines-v1:sha256:5bbff36100e115d330609694782cdcf5a6c388e84da51d6131081b19d647c7eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMGM5ZGIyMjkwNzIzNWVkMjIyODkzOTNmNzBhZjQ3ZDhmYjc3MzVlN2Y2OTEwYzYzYWY0YTRmYmM4M2Y2NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNjY2YjljYjlkNzk2YzBjZDZhMGI3NmMwZTNmN2FmOGU4YmFkZGI3NTk3MmVmNzA4ZjViZWFiMWEzZDNjNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzlmYzM1MTMwOWM0OTZkYTAzZjQxOWZjZmUyODY2NGEyZWIwNzk5YjAwNjlkZTI2MmE1NzM5NDcwMDk5MjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37a0eedebda944e3a750bb478927fb67",
+      "statement": "An animated training step runs input, forward, loss, backward and update phases with a checkpoint between each, and showStatic sets a complete view instantly for continuous training.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/animator.js#L261-L331",
+          "version": "repo-lines-v1:sha256:03f700685aebe8335d638176462f8ae113091cd6aed043de01d1a98027f2d330:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YTRiNTU3NzcyYWVlMjg2ZDA4MTQ5NTAwMjY4N2E2ZjkwOTkwMjQ0YWU5OWVkNmRmM2M0ZTMzNDA1MWE0ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNGZlZjVhYjUzZGIxOGYwNTEyNmQxMjFhMGIyZWEzNDkyMzRmZTBhYzhkNmEyZTNmNTk0OGNlZGZhODU3OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4820cb9995994330910b4f5097935e85",
+      "statement": "CnnAnimator extends Animator and also swaps convolution kernels before and after the animated step. TextAnimator runs its timelines through a run() wrapper that cancels any previous animation.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/cnnanimator.js#L157-L195",
+          "version": "repo-lines-v1:sha256:517f0b75455ed34b746f4ed7ae990130df735b2108335dc47a8aac2178cb1ea2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjdmMDc0ZDc3MThhZmM0MmNlZjNhOTBhYjUyYmExNThlMGI5ZTU0OGI3MTgzMjJjNjg0Y2JhNzdkYTAzYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/text/animator.js#L184-L227",
+          "version": "repo-lines-v1:sha256:efeb8220b947098923cef2f2c9c95a5de778ddab029e6be3e62169618079a3f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2OWM2NzMxZWZjMzVjM2NmYTBkNjBmOGIzM2I5Nzk1NThiZDBlNzczNDNlOWI3NDgwOTY1NGY1ZmYwMTZjNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNGZlZjVhYjUzZGIxOGYwNTEyNmQxMjFhMGIyZWEzNDkyMzRmZTBhYzhkNmEyZTNmNTk0OGNlZGZhODU3OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYThhYTNjZjY4YWVmZmUwOTUzYWQzODYxNGI0NTUwNTMxMDY4YjMxMzM1YTI4M2QwMTc0M2QzODI4NWMxYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_378b8de126e04fc9b68049c702952eb4",
+      "statement": "Continuous training is a browser loop that repeatedly POSTs /api/train with the steps-per-frame value, renders the returned showcase trace with showStatic, and waits one animation frame between requests. Errors stop training.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/main.js#L468-L496",
+          "version": "repo-lines-v1:sha256:15082e3ab8348b1f04249fa81a63f177c0d9380d9680c3c2fb78dc801b3377f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZmNkZmQzNDc4OWZhMDkyMDMxMWE4ZTA2OGM2ZTFlNTU2ZDY5M2ExOWIxMTI0ODU5MWIwOGIxMzYwZGEyMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNWY0ODA5OWNkNjU5NjZiZWQ0NGVlNmQ2MWQxNDFmNzlmMjVhNzAwYWFiYWU4YTdmODkxYzI4OTk4YjU3MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZTE1ZGQ5YTQ4YmUzZDExYzljMjNkNjE1NDU0ZWMyYjk4MjA1OTliMmZlYWMyOWMyMDZiNDBhYzNiZWJhYzIifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/text/main.js#L224-L252",
+          "version": "repo-lines-v1:sha256:1cbd718c30d0248fd47f1bcacf6b985ec304137d51fc96b44d5127c0ba37739c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NjBkZmE4ODg2ZmFmYzVjM2QyZmJiZDY5MzE3MWU5YjVjNWY3NGJkOTM2MGM3MTFkYzQwNjcwYThiNmY2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZTE1ZGQ5YTQ4YmUzZDExYzljMjNkNjE1NDU0ZWMyYjk4MjA1OTliMmZlYWMyOWMyMDZiNDBhYzNiZWJhYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82ce19ac0d47494484b4223bb5746a9e",
+      "statement": "On load, the image and text pages query their state endpoint and, if a network already exists, restore the controls from its config and adopt it instead of building a new one.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/main.js#L733-L752",
+          "version": "repo-lines-v1:sha256:897337fe841408146e4f92f900e8d78c52c4af3569a51511725a183471006dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOTU1NGUzNzMxMTdjYzQyYmZkMDA5OGQ4MjRjMjBhNzUyODA0ZTI0OWNlYTcyZjVlMGJkZDU0MjdhMGEwMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzM2Y2MTg5YTUwZmFiNDY0ODFjNGE3MjFmZDZhNzI2YzNiNDBmOGQ1OTczNGJmODU4N2Q5ZjI5MzU5YmRkNDkifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/text/main.js#L429-L450",
+          "version": "repo-lines-v1:sha256:bdfcba7081870aa150a6a92362e371817f36b91b83dbed0d36f13f6ac95c40a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZjQyZjUxY2RiMTJmMGE3MzZkYTJjNWUzMzNkZTc2Mzk3ZjJiODlmNTYxMmI4OTczZmJlZmNmMWUwNGFlMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzM2Y2MTg5YTUwZmFiNDY0ODFjNGE3MjFmZDZhNzI2YzNiNDBmOGQ1OTczNGJmODU4N2Q5ZjI5MzU5YmRkNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e161ff3ebed491d902c70d9f34aeb12",
+      "statement": "Keyboard shortcuts s (step), t (toggle training) and space (next phase) are handled on both pages, plus g (generate) on the text page, and are ignored while an input or select has focus.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/main.js#L718-L727",
+          "version": "repo-lines-v1:sha256:19c39cf2981b2499cec831a804122476a2e76f6a851c14d411a2ae03341913dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMWQ4MjAxODFlZGVkYWZjMDk3NzdlNTJkYTI2ZjAxYmM3YzRjMGJiOTAyM2QzMzJkOTIxMmI1ZTBjMGI3ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYTFkMTM0M2RiMmZmNWQyMWE3NTVkMWI1NjBjZDg4ZjA1MzJiZTM1ZmI1N2FlYjdjMzY2NTczNjY0MjUxYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZDhmNmE2NjI4NTI3Y2NiMDkzMDllOGFiODZhZmZjNzIxN2VjYjljZmI4MDI4ZWYyNGQ2MWU1NjZlYTQyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1Y2Y4MTIyN2JmMDZlOWUwYzQzOTZjMDA5ZmFlNjcyM2Q3YjU1OTI3Mjc5ZjYzNjljYmI3M2U2ZWFmMzA2YjEifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/text/main.js#L416-L425",
+          "version": "repo-lines-v1:sha256:e8bf38bf6995915e84a469a501b131645d92e9e4ba241716345a19847ca692c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGI0OTU1MzcwZjVlNmY0ZmM4OTE0ZTRhYjVmM2Q5ZWY5MWU3MjUxYTRjMzU2OGE2YTg5N2JhNWZkYjBiYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNzUwODdjY2YzY2Y1ZDRhZjc5NmE4MjJkM2ZhMDA5OTBiNTNhOWVhYjNlZjFlNDI3MzI0OGY2ZjEzYThkYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNzQwNjJhOWJhZjBkYjZkMTRhNWI5MDAyZTY0ZjU0OTUzNzhiYTkzYmFjZjQ3Y2NlYzFkMjFjNzBhZTY1MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZjQyZjUxY2RiMTJmMGE3MzZkYTJjNWUzMzNkZTc2Mzk3ZjJiODlmNTYxMmI4OTczZmJlZmNmMWUwNGFlMzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

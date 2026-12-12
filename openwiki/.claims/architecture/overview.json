@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e654652e7ca6d1557a4e2e936920af69ab5d28be3f3244d6bdd0a4fba282bd8a",
+  "claims": [
+    {
+      "id": "claim_8a9cf24906c948dc9bd317112adc6b2e",
+      "statement": "create_app builds one Flask app that serves index.html, text.html and corpus.html, serves static files manually, defines the image-mode routes around a single Session, and registers the text and corpus blueprints.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L282-L316",
+          "version": "repo-lines-v1:sha256:343c226f954c3b24c73fabe3f62791148525aea52176e6a866a0e01420c81653:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZjk2ZWRhMjQwYWMyZWRhMWVlNGEwYjNjOWI5MTBmZTk0MDI1NWFjNDNiY2Q5ZGQ4NTM3ODFkZmQ0Y2MxNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYWNhMTg1NzM3MjI2MTk4NDM2MTFiM2QxYmEwNDk3YWRjOTYzZjhhNTVhYWIzYTNhZjA2ODc2NmYyYzdkZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4Y2VhMzA3YTcxNzI5NDkxZjE3OGVmYzEzYzJiZWM1ZGMzMGU2NWE3MzJjMGU0OGQ0M2E1ZjJmYzllZmQ0Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMzU3OGYxZWFhNDAzNzA0Yzk0OGIwODRiNjU3OGFlNTc1OTRhMTMzZjU4NzAxNzEyNGNkZmVjMzllZWE0ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64dad59ba1b743cb8d322bcb2afc9c15",
+      "statement": "Each mode keeps exactly one in-memory session per app instance: TextSession and CorpusSession are created inside their blueprint factories, and each session owns a threading.Lock that endpoints hold while touching state.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L104-L115",
+          "version": "repo-lines-v1:sha256:109a60b450ce974997392f4e173679855a62ca05c3257e8a29c3325d81ca230b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmRkN2FiZTc4ODM0MzQ1NmJiM2FkMDQ4MzY2ZTA1YmM3MTE1NGVmZjkzZThlMTk3ZmMxODU3NmI3ZmUwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMWRmOGQ1NDkxOGRjNjg4NjAxZjBhZDUzYjU4ODQ4MTA5M2M1YWMyYTRlN2EwZmFmMWU5ZjYzODYxYmJjYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYjZhZjY2NjMyOTRmN2EzM2U0MjJkNWJkNzA3NTI1YmRjNzVlNmZlNTdhOGZlYzFhNmJhZGFlOTMyYmJlMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NmE0MjRlMTI2ZDZjMzIyODU3ZTNmNGJjN2Y2Mjk1NmEwMDg5MGU2MWUzYWFjOTMzOGQwM2FmNjgwNjQ0MzkifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L71-L78",
+          "version": "repo-lines-v1:sha256:3933db0d4f2627cd5692ea26da292435671f16965df763c7c415125861bec502:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQxZjhhNjZiZGEzNWJjYzg5MTBiMWFiNmY4YjE4MjBkYmNlNTVjNzJhNGQ4YjJjMzRlNDFhNDk4OWQwZDE0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5MTQxOGM4ZmExZDAxZDZmYzI1YWYyMjU1ZjI5OThlN2ZiOTYxYTBmYTg5NGMwYmVlOTdjY2Q5OWFhYzE4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI0MTUyNzIyODVhMTNhMTY3Y2RjOTIwNDQ3Y2YwYTM2ODgyNDY3NTFjYTJlZTk3Zjc1M2UzMzkwNzBmODA0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JiODFmMDBlMThlNjE5MjA3MWJmYjUwNDcyYjQzZTZjZTM5MzI1YjMwNTBjNzhhYjYzYjc2NTVhYjllMzU4OSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L188-L200",
+          "version": "repo-lines-v1:sha256:d39d4e25ae57d8c7b7b14345a0af97347bad77b1c02d884613019b5d393f2825:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjN2EwZGUyZjMyMTBmYTA1NmRiMTljN2Y1ZDU2OTFhNjgxNzBhNTI4MTgwM2JiMzdjNzA5ZjE3MTk1ZTc3N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZDk3NDgxMDhmZmJiNjc3Njc1M2YyZDI0MTRkNzBlMjUxNzM1ZmFlMDI2ODM4YTA5YmVkMWM3YjMwMzhmOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZDJiNzI1MjBjMmRlZDE5OTY3MjdjM2UxZjViOTliMzk2N2NlYWM5MDdjMGYwMTc3ZGNkZDI2NTVmN2MyOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NDMxNTA2MWUzZjExNTdmYzBmM2ZiMzJiNjI4MGQ5NWU3ZGFlYzc1MzIxYmZmZDEwNzk1ZGUxZWYwMjA3NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_780c4724a441407aa06e988ef7b1f072",
+      "statement": "The app runs with threaded=True, and continuous training is done by endpoints that run a bounded number of steps under the session lock and return a snapshot, instead of streaming progress.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L405-L428",
+          "version": "repo-lines-v1:sha256:962d4b2c84777c3862e2a197baf9f2b8eaf2cb601bae8d2e209df5df281232e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZDhhMTA5NTRkOGZkNTIwNTc4ZThjOWU2NzE5Zjk1ZjczZTRlNDg5OGEwYjk4NzhmZTM5ZmQzM2ZmZTAzODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjA3ODI4ZDQxZDU5YjhjM2Y0YmZmOWQ0ZWQyZDRkODYyMzRlOGZmOGE4M2U5OTQ4OGYyMjhjNWQzMzMzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyM2ZjMGY5YWEyZjMxYjc3YTAyNThmMGQ1ODFmY2ZkYmRkMzliNzQyYzNhZjEyZGQyZGU2YjdjODUzNDNjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOWU1MzY0OTU3ODQyOTdmOWZlMDVlMTU0MGJlNWJhODZlZTNkODI3NjI4Y2NjZTAxM2I5YmQ3OWNlNGVhZmMifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L446-L455",
+          "version": "repo-lines-v1:sha256:39da00887290577f62959528cac167a35b9b2e35d99e181f94a3d9552f1d7e8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYmM1MTI2NWRhM2M0OTRiZGQyOTQwOGMwZTE3NzY2NWJmZWFkNmZkMjc5MzZmMDU5ZDJjNTU3YjE5YTNjZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNGU3ODRlNGQzZTdkODhlZTY5MWViNjJkOGU0ODQwODYyNTQxNzMzYzg2YzZjNGExMjQ4MGM4ZmUyN2NmZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_553f078245ef4216954a32a46eb521ab",
+      "statement": "The numeric validators as_int, as_float and as_int_list clamp values into the allowed range and raise ApiError only when a value cannot be converted.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app_util.py#L28-L46",
+          "version": "repo-lines-v1:sha256:979e3c5c00ae43847ec0d4f6ebb756a99a19eaab58f9533bb9be25f8a01ac846:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiODA3ZTY2NzdmYTA3Zjg2MjU0YzNjOTc4YjRkZDc4NjY3MGE2MTliNDU4MTgxMjJhMWJiZjU1ZmU1NGIxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZTZlMzUyMDYwOTc0OGNmNzY0YmZhYWE1MzVhOGFmYzg3MjVjMTNjNzE0MDQ3OGQyOTU1ZWVjZjNhMjgwN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTE5OWI5NTM5YmMxNjkyZmI3MzE1NWFjNGQyNTM1NWI0YTI0MDUwYWY3NTNhMzNmMTFmZDQ1ODQ2ODcyMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0931d2905cc346c28e4ca5b551a416aa",
+      "statement": "App-level error handlers turn ApiError into its own status, ValueError/TypeError into 400, and FileNotFoundError into 409, always as a JSON {error} body. The frontend api() helper throws on non-OK responses using that error field.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L286-L297",
+          "version": "repo-lines-v1:sha256:47d198349dd8d6da08900caa803f71dcd49b4b9da5fe00234223bf09b1233159:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMWIyOTMxZDJlMDMzZGViYzc0YzE3ZjAxYTI5MzEzOGIzZTk2NTcyOTkxNjRkOTU2Yzk3YTNjZjU5ODAzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YmUxMGQ5MWRlODc4MDM2NTY1YjYzN2VmOGU5Nzc0ZjM3M2E4ZjJhZDI4ODA3Y2I2YzNmMDJlYTQ5MmEzNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYWFiY2Q4YzJiZDJhNzEyNjgyOGU1OTBhMzUyMzgyNDYwMWNhNmU2NjUzZWE3OTk1OTQzOTZiNzFiZmE3Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YjQ3NWQxNzI3OTg1ODAyNTliZDg3M2U2ZmIwOWFiMDgzY2M4NmY0MDUzODEzYmJjY2IzMzEzNzRlNjQ1OTAifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/common.js#L5-L15",
+          "version": "repo-lines-v1:sha256:408bc57ce0e961e757ef092df46ff64018d803f6fcf7028bae9d925044b02782:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ODlkODU3MWEzMzQzOTY5NGNhMmZhYTJmOWQ2ZDE3ZTZlZjE3Nzg1ZDk1MGFkMGUyY2UyMzIwYjE3NWJlYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNjc1ZGEwNWE3ZDkzOWNmNmM0NWZkZDAwMDJjMTE0ZmExN2UxYjdjZjkwOTNhNTAxMGJmYzJhODcyYTMzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MTQ4MjUyOTNjYWMzNTRiZDBhYTg3YzgzNTQ0ZDllMjgyMGM0N2UzMjA2ZGNkOTg2OTU0NjMyYjBiYmUxM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e725564d5040428490312cc74eb4f3b8",
+      "statement": "Large arrays are sent in a compact {s, v} form (values divided by their max absolute value plus the scale), which the frontend decodes with denorm.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app_util.py#L15-L19",
+          "version": "repo-lines-v1:sha256:9798d184783be8a4782d8e4cdc0881b5a42ef0a00955a937c546ab7f6c996bb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4YjI2YTYyNjdlZmJkMDlmODY1Mzc2NmRkODAyMmZlN2M0NWJlZTUzN2ViMDc0ZjQ0YTY3ODY5YmJiZDg1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZhNmVkYmM5NDY1NjAzNWNiNjNkNmIzZTMwMjY0Y2M1YjZiNWJmNDM1ZjhkNDkyOTFkOWFmZWJhNzhiZTNiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxZjY4N2M2ZmI0MDNjMzUzNTE4ZTcwMDg4ZmJmYTUwZTcwNTU3ZTBhNjVlYzVmZTkyNDYyMWU3MzYxOTBjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ3OTJmZWJkN2NhMjAwMDJmZDc5NzQ5ODBjYTdkZDhjOTRhYzVjOTQ4YWRlZGJkY2UzNTIzODkwZmFiOGRiMSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/common.js#L40-L41",
+          "version": "repo-lines-v1:sha256:dbce969b88f1a1bb02af1d6b95ce89ebe55f6870354aea9e0e3f71439c1b85c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwN2EzM2Y0MmE2NWM1YzRkOWI1NzIzZmQxNzI4Y2ZhOTljYzk1NWE4NjI0MzA1ZDM4NzFiMTAyYmFhNjdhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5ZGFjN2FhYWUxMmEwNDdhNmNmYTBkNWYzZjA1ODAwNDUwOGIxYzU5MDgwMjg3Y2YwNDZjMDc1ZWFhM2NkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ5ZjVkNjEwM2EwMTJhZTBjZDUxZDY4Nzk1OGIwOTIwNGNlN2RmNDA2NmQ2MWE1MjdlMzQwZGM1OTZjZGM4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

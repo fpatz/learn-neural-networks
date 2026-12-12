@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:e654652e7ca6d1557a4e2e936920af69ab5d28be3f3244d6bdd0a4fba282bd8a",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/corpus-mode/data-preparation.md": {
+      "pageVersion": "sha256:b39220ff474ef2e760d97888341a1fdcdcc8f4d880fee3efe79c9abebb5e1882",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/corpus-mode/mlx-model-and-training.md": {
+      "pageVersion": "sha256:96ee67aa7cfe2fe026bbe28c7fd70a914a8358bc7be73dffe1582a4b4426df92",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/corpus-mode/web-api-and-runs.md": {
+      "pageVersion": "sha256:072cf9c42aa92caad3d582f309c6de812f0ac244a36a6f58435dbb339027f89c",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/data/datasets.md": {
+      "pageVersion": "sha256:de7d2f1e8533cf9e8ce6b9a9d96207d0cef525a26947a511d6ba9f263b0eddf1",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/frontend/visualization.md": {
+      "pageVersion": "sha256:7df1a4588b49c0b6039eff7b3d10514514ec92e46562b3f890cca09cf61142d2",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/image-mode/session-and-api.md": {
+      "pageVersion": "sha256:ffd86bb513037ad69a447b3fdd4f0f97520b00fc7ac9e6b254761666b28523d7",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/models/mlp-and-cnn.md": {
+      "pageVersion": "sha256:92bdd3ed06f72c45261a6ca5006faee62da6df1b415dd22839aad6e7ee619c0c",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/models/tiny-transformer.md": {
+      "pageVersion": "sha256:687eac501f1e3823f5080472e00daff72c0effebc85b864df9a4d92a8f4af1c1",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/operations/running-and-configuration.md": {
+      "pageVersion": "sha256:d375db35051b5a680863361e7a27328301f05680f6e7d554feae13a82334308a",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:a6fe1c63eff7973e8f98253588004535330b13e76f6a10845f6722db9a09f648",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/testing/test-suite.md": {
+      "pageVersion": "sha256:c126896137cae9b5e4e73b5eb5f8e24610fc2ad89f7b603b03e620adcdadf0da",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    },
+    "/openwiki/text-mode/session-and-api.md": {
+      "pageVersion": "sha256:8906a3733af3f10629c51b33840e9e037b12dbd58b23d4576a5c9d976e7e4261",
+      "completedBy": "pi",
+      "completedRunId": "decb97f7-1d6d-4ece-a2e7-8ef4ecf340d0",
+      "gitHead": "75ae11f87b1c795c69bf40cad36428fba06907bb",
+      "sourceFingerprint": "sha256:76d941c193810b4415914fc98a06c3aad166d3157bbee1ffde11d56a8c45f92c"
+    }
+  }
+}

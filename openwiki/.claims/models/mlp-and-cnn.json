@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:92bdd3ed06f72c45261a6ca5006faee62da6df1b415dd22839aad6e7ee619c0c",
+  "claims": [
+    {
+      "id": "claim_9819d4a1cb1e4145a0f92ba3f6ae2c94",
+      "statement": "The MLP uses a configurable hidden activation (sigmoid, tanh, relu, leaky_relu with slope 0.05) and a softmax output, with He-style initialisation for ReLU-like activations and Xavier-style otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/network.py#L20-L50",
+          "version": "repo-lines-v1:sha256:d54195f872037866a59f54d6abaf6021f425012566b13cc3117216d7983039dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyZTNkYWZiNmYxOWI2YmJiNzY2NDgwNzljNzBkNTA5YzNkM2MxOWFiYmVmMjZhMjJhZDI2YTAzOGRiNTMzOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZWU5M2RiMTJlZTY5MjFkZTI4OGU3M2EwZjNjNWM3NTNlMjQzMjZlZGU2YTZiMTA3MGRmYTFjYjRhZGZhYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmM2Y1NDhkMjExMTlhZTFjODM0ZTUwNjJhNmFlYjExYzcyYWU0ZGI5MDc2ODhmZWQwMWRjNWRhZjhmNzY3NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMWYwMmZkN2VjMWQ0NjJjMGNiODE4Yjk0OGZmZTRmNzE1YjJjMmM0MzI2MzBjMjMyZGZlMzRkNDI3NDNmYTkifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/network.py#L68-L82",
+          "version": "repo-lines-v1:sha256:f139172cfcbc088510a4d948e39232519b15c260f3d7eb9c7b09a884ef188538:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjkyYTU0MTBlZmU5ZmQ1MTE1OTc3ODE1MThkNjQ0YmZkZTIwZWY0NDcxYWVlNmQ5MjFkODg4MTU2ZTkzOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZDIyZjIxYWIwNzE4N2FhNjkwOTQzNGNkMjZmYWFhMTgzMTAyZjA0MDM1NmZjMWExOTRkMDQ1MDU4N2RiNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZTRmOWEyMGE0OTUzOWQ0Y2JlMDc2YzRlMzhiYTkyMjFlM2JhNmVjNWRmNTI1MjllYmExOWRmNjMxMmZjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MjgxODI1N2ExNDg4Y2VjMDNjM2Q2NjY0MmRhY2JiMDk1ZTM1ZTg2MDExOWRjMGZmNDdkYWVhZWQ0N2JkOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c59497c32e6e403ab4c6b8f667ba8456",
+      "statement": "MLP backward computes the mean cross-entropy loss and starts from δ = (p − y)/n at the output, propagating δ through Wᵀ times f'(z) and keeping deltas and gradients for every layer in the Trace.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/network.py#L103-L124",
+          "version": "repo-lines-v1:sha256:b2b346c35849e4c8a47f87145eabbb97aa67a5e5e9536104b73394b3d985fddb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwODU1YTlkM2Y5MTA1ZTNkZDM0ODljNmVlOGZhZGUzMWM0NWY0ODU1MzcwZTBmNzRhYzU3NGY5Zjc5YTk1MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZmQxN2Y0ZjM5MmMzNDViYTJlZWFhYjAwMzdmYjRiOGJiNDU5NGM5NjI4MDdkYTI2NTIwYmMyZGEzZjViOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzRmMDM4OTU0NGY2MmMwNGM5ZDUxYjgyOTRlYjRmYjE0ZTA0Mzc2ZDE1YTRmNWI0YzdkMDUwNmM2ZGYwN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5a4af109e7f48c58b33ad493a298eae",
+      "statement": "Both models update with plain SGD, or with classical momentum using per-parameter velocity buffers, and refuse to apply a trace that has no gradients.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L176-L190",
+          "version": "repo-lines-v1:sha256:dae21814c710f663b6854324cb844ecd9872b391e6b7cce0beffbdfbb1cc9c8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YzUyN2E0OTk4ZWUwNjZlYTc3YzNhOTMwZWI1ZjBkOWUxYjZiODY4OTk1NDgxMTBiZDIwYmRmMzQ2ZTc1MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNmVkNGMzYTEwY2IzN2NlYWI0MzM3MmQ2YmZhOGVmYTk0OTg5MDhjODlhMjE4YzNmMGFiZWU0OWMxYmZjYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/network.py#L127-L152",
+          "version": "repo-lines-v1:sha256:2c3a9ad7fad9af407a86d4c642a295ff96469c698fc6bd45c663b451f9ce0690:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZjE2ZjYzNDQ0NWIzZWFkMmIyMTBmMjI0NzQ2MmRmZjg0ZjI0OTFmYjZmYTgyMmFjNTIwOWYzZDM0MWQwZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNmVkNGMzYTEwY2IzN2NlYWI0MzM3MmQ2YmZhOGVmYTk0OTg5MDhjODlhMjE4YzNmMGFiZWU0OWMxYmZjYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc0b1c1493874a9db5f82bddc5980f39",
+      "statement": "The CNN requires the input resolution to be divisible by 2^(number of conv layers), and centres its [0,1] inputs by subtracting 0.5.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L59-L60",
+          "version": "repo-lines-v1:sha256:ae466c03b7f8488c77047f7349ddaeb8cc72e5ebe105bd2c9b33b0c03f3e81f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3MjMwYTUwYTYwN2I0YTUwZmIzMDBmOWU0ZDAyODkyZWJhODRiYzllODIyMjdkYzk5NTkxYmE1MWQxMjNiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdkMjBkNmVjODZhMzk3ZDA1NzhlODI3MjE0NWEwMDlmNTYwMmQ2OTJjOGNkOTI2MjEwNzdhMmYyMWExYmRjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNlZTQyMDZjMmI3ZjI5N2ZkY2U0YTEyZThlYWQ0YjVjMTZiZmI2NzFmZTQ1YTIyYzQ5YTUxNjg5NjZhMTAxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I0YTQ3NDcxMWM4YTkxZTBkY2M5NWMzYjkyOTE2YzYzYzJmOTJjODNkZjZjMjk4N2E2NjEwZWU3ODdiMzAyZSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L91-L94",
+          "version": "repo-lines-v1:sha256:d8e227dd296bcbd5373125d93d81da821761464e373581ded8b5cadd36d106e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMyOTVmZTAwYzIyYTg4NTdmYjVkMTQ5MzY4ODJhZjMzMGYxZjY2NWNlYThmZGRlMmY3Y2E0NTI3M2ExZjI1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk0YzE5MzllYmQzZDYyYWI5YTRmM2FmNmUwOTQxMWYwMzNkZWNiYmNmYmRhNjExOTQ0NDE2Y2Y0NzA2NmYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRlMmU1MTI5ZTIzNzc3NzI3NjYwZmE4MGNmNTkwNzlkYzllZGVkZGM5YWQ5NDM5MDcxMTk4YjVmODdlZDVkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY3ODk0OWU0NDFiMDRlNzNkOGQ0MDE2MTAzYjgyY2I5MDE5NTg4YjFjZDcxODgxZTExMjhlMzE2NTI2YjExNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8f322e54421474181aca1ca30671ba2",
+      "statement": "CNN convolution uses sliding_window_view plus einsum over same-padded inputs, followed by ReLU and 2x2 max-pooling via reshape, and stores every intermediate map in CnnTrace.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L91-L115",
+          "version": "repo-lines-v1:sha256:6e418d1c3d3b962cf47a764b57839189e26e9b68a646f5a6dad9f73eaf14e3e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMjk1ZmUwMGMyMmE4ODU3ZmI1ZDE0OTM2ODgyYWYzMzBmMWY2NjVjZWE4ZmRkZTJmN2NhNDUyNzNhMWYyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZTJlNTEyOWUyMzc3NzcyNzY2MGZhODBjZjU5MDc5ZGM5ZWRlZGRjOWFkOTQzOTA3MTE5OGI1Zjg3ZWQ1ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwODViODI4NGYxNjFhYjQ5OTIwOTVjODRiNWM0M2Y2MDE0NTRlZTc3MWM4MzhmZGI3YjZkNjFkYjk2MzcyNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b4ca178bb8c4965ac17b16bfd522536",
+      "statement": "CNN backward routes pooled gradients only to the max positions (splitting ties), applies ReLU', collects kernel gradients over all positions, and propagates to earlier layers via correlation with 180°-rotated kernels.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L146-L173",
+          "version": "repo-lines-v1:sha256:68d4699925fde0412c08afc372b6f0706a1a04cc3f96325908422065e1653faf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5OWQ5OTU2ZjUzMzQyNDcyNDZiY2Y4OWVjNWQ0NjIwMmIyM2RiMTk4ZWEzNWRmMDEzYTRkZTU1NzYwNmRiOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NDFjYTc0YWU1MGRkZjI4YTE3NmZlMWFhNGRiNWJkYWIyNmY1Njk4MTZiMzcxY2I0NDczMjQ3MTRjODk4OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZDM4M2ZjNjA3YTUzNTBmMTkyNWE0ZWU4MmM0N2NmNDJhNThlZWZhN2M1OWRhMWE0ODhhNmJlMjRjOTZjMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58e209a034504b6ea3e675f7b082fcf6",
+      "statement": "CNN parameters are exposed in the fixed order [K, kb, W, b], which both apply_trace and the gradient test use.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/cnn.py#L83-L84",
+          "version": "repo-lines-v1:sha256:e81b8abd2a13dbd9da55541080d1c53afc76cb7d953ed2260f29bc35c7e45825:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI3M2QwMDcyZDVhMzNiY2I0OWM3YzcxZWMwYTBmODVjMjQwZGIyZTA5ZTFkMWEwYmYyMzI1Yjk3ODJkNjdhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE1M2MwNTZhNzczOGFjMjVmZWRiYWRlZTY0YjUyYWIwYmU5MzJkNDU4ZDRkY2IyMDlkMTNmN2U1MjI4MWY3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMxMGRhMDMwMjI5ZWI5ZGM3N2QxMGNmYTlkZjhhMTIwYTkxN2YyNjQ5ZTA5OGM1MGJjZGYwY2FkZDRlMzA3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzEyNzY3YzQxNzJjZDQ1YTBjYzM4NmFhNTVmYjAwYTQ0YmZkYzA4MGQxOGIwOTYzMjRjNWMwYjRjNDE5MjQ1NCJ9"
+        },
+        {
+          "resource": "repo://tests/test_gradients.py#L36-L45",
+          "version": "repo-lines-v1:sha256:bb7b9ed64e275f3154872f6257934aa652018859c276be3e57a04e646c22de4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MGQ1YWJiMWVjMjdlMjUwOGQxYjEwZTVmYmM2ZmZkNzdjZTZhN2VlOTY2N2EwODg3NGZjZmUxMjEzNDNkMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMjc3NTllNDUyNGE0NTRhMWRmNTA3NmNiMGZkZjU4NzNlOTNlNjAyOWJiZmZmNWQ4MTEzZWZiOTM1NzBiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMzA3YmRjNWVlZDQ3MTZiNDkyZjhiMDA3MzFkNDYxZjdiMjMzYmYwYWIyOTJkMjRjM2I1OTc2NDFjODVkZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MWZiZmE2YTI0ZGNjMWRmZTU1YmE0NTM4ZWIyNGFmYWUxNGUyYjRiYjhjZjQ3YzBlYzgxNTAwMGY3MzA2N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24cbae43735d41b3b72a7157a467e7cb",
+      "statement": "Finite-difference tests verify MLP gradients for all four activations and CNN gradients for 3x3 and 5x5 kernels to a relative error below 1e-6.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_gradients.py#L10-L45",
+          "version": "repo-lines-v1:sha256:d82614299f0dd5a3b38ce0e45658ed8cf6616f212082707252cd24c936f25450:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMmRmYWU1ZWFmMTFlNWM5NzkwMmU1ZjhiZjRjMzg3Zjk2YTlmZGU1MjZmMDYyNmEzM2UzMWI1N2Y0OGJiMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMjc3NTllNDUyNGE0NTRhMWRmNTA3NmNiMGZkZjU4NzNlOTNlNjAyOWJiZmZmNWQ4MTEzZWZiOTM1NzBiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZWRlZmVjYTFlNGE4YjQ4NDA0OThmZmYzNDU3ZDQ3MWI0Y2E1NDEwODliYjY1M2Q0MTE1ZmEwMzQwMDRmNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MWZiZmE2YTI0ZGNjMWRmZTU1YmE0NTM4ZWIyNGFmYWUxNGUyYjRiYjhjZjQ3YzBlYzgxNTAwMGY3MzA2N2IifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

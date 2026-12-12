@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a6fe1c63eff7973e8f98253588004535330b13e76f6a10845f6722db9a09f648",
+  "claims": [
+    {
+      "id": "claim_93aed4bbe94642dd9108d7eac401a369",
+      "statement": "The application serves three modes from one Flask app: image classification at /, the text transformer at /text, and the corpus GPT at /corpus.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L299-L316",
+          "version": "repo-lines-v1:sha256:0c27a6da7409d8d7a3133f11b2b4527ae7de069d29fca9916b376846d64f7d17:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YjIyYjc2NDIwYzUxNDhlMGMwNmQ0NmE1OWNhYmZkYjUyMzI0OTAxYTNhOWU3NzQ2OTU3MDg5MDQ5YmQxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYWNhMTg1NzM3MjI2MTk4NDM2MTFiM2QxYmEwNDk3YWRjOTYzZjhhNTVhYWIzYTNhZjA2ODc2NmYyYzdkZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZGEyNmQwY2ViMmVjODE1ODhlNmY5NzliYTc0YjQ0OGZlOGFjN2M3ZGViM2IyMzViYzFlYTVhMmNlODA5ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMzU3OGYxZWFhNDAzNzA0Yzk0OGIwODRiNjU3OGFlNTc1OTRhMTMzZjU4NzAxNzEyNGNkZmVjMzllZWE0ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e0ea24b9f964106a9c8344a90d975e4",
+      "statement": "The playground starts with `uv run learn-neural-networks` and listens on 127.0.0.1:5050 by default.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L16-L17",
+          "version": "repo-lines-v1:sha256:cccbb1f74ac628137adaf3e7200daaae2e6aece12487ed333fe9edbaf996f81f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhYjRlYzYzZGU1MTdkYTRjZDhlNWM4MzA3ZmIyYzc3MzdkMzkxOTBhYjY5ZjMyYTVlOWVmODFlYTQ0MTZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhlZTU5OTNmNzNkMzM0NDYzNWZlZGM4YTgxNjgzZWZjYjhlMWMwMzUyMmI1ZGU2Y2E2MGU0YmU0OWVhZmM2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgxNGZhZWI3ZTA1YTQ4OWZlODY4MzE5MTdmNjg3MGM3MzhiYmU2OWI5MGM5MDc0ZTgxMDliMmNmNWUzODA3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MGI4N2UxNmViMzNlZmFiMzVjYWE4ZjZlYmJhZjY1OWVkYWY1ZDExNjY3ODM4NDYxMzEzYTdjZGMxN2U5YyJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L446-L455",
+          "version": "repo-lines-v1:sha256:39da00887290577f62959528cac167a35b9b2e35d99e181f94a3d9552f1d7e8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYmM1MTI2NWRhM2M0OTRiZGQyOTQwOGMwZTE3NzY2NWJmZWFkNmZkMjc5MzZmMDU5ZDJjNTU3YjE5YTNjZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNGU3ODRlNGQzZTdkODhlZTY5MWViNjJkOGU0ODQwODYyNTQxNzMzYzg2YzZjNGExMjQ4MGM4ZmUyN2NmZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01c87b209e5245ac84c189f3d3e42748",
+      "statement": "The image and text models are implemented in NumPy with explicit backward passes, so the values shown in the browser are the values the code computed.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/network.py#L1-L12",
+          "version": "repo-lines-v1:sha256:08de041716d1db6d2a12c7e9cfbb6a1add46a535fec4a14d7020829129845e80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMzcxNDM5MTdkNzAwNzYyMWZkMGU1ZTcxMDQzODM2ZDQ1ODJlNTk2MDE5MmU0YjZlYWU0YWQxMzg2N2U4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L1-L12",
+          "version": "repo-lines-v1:sha256:e18f1f2106f7f4cdc0f1e8fe0df88b3bada27b18e8bd71040a1b1cbcd4ee1ff6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZTVmNTVkMDNhYzA3YmU1ZjU4OTFmNjg0MzVlNGVjMGYyNGJjZmM3MTlkZmY1MTIyNzNkMDEzYjZmMzRjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

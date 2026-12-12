@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:072cf9c42aa92caad3d582f309c6de812f0ac244a36a6f58435dbb339027f89c",
+  "claims": [
+    {
+      "id": "claim_220d58c749cb4913af787fabdc2ed810",
+      "statement": "Preparation and training run as child Python processes (python -m learn_neural_networks.corpus.<module>) whose output goes to a per-module log file in DATA_DIR.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L143-L151",
+          "version": "repo-lines-v1:sha256:aa740ad1f6536f9918e15186a7699d0d55c241da10cfc6feaa4634ac8bb4f8ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEyMDViNzk2NmEyYWFkZTllOGEwMTE3NGFjNjU1NmI4YWFhYTlhNmQzYTg0ZWI3MWIyYzEyYTg4M2MwNzA2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlY2YzNmRiNDNkMDFiMGNhMGQxYjIyNjgzZDUwMDI1NjFjYTVjYzJjZjBjYTdjNjg2YjdmMmFkNzMyNWU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYwZTNjNjdmOTE3OTc5MzA0ZDgwYjFhNjc0OGQ1Mjk1YzcxNDY0YWNjMjk3OGFhN2IxOTJhNmZhYzczMjM4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab09b93f17d040c7a0ad1f75da536e9f",
+      "statement": "POST /train requires MLX, a prepared train.bin and no live trainer. It creates a timestamped run folder, starts the trainer, records its pid in pid.json and marks the run active.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L184-L206",
+          "version": "repo-lines-v1:sha256:92fe49871232380e91b42930ac9d5f8688dd220e97238c7114eaef066a4b8a02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhY2UxMDQ3NWU3ZjhkZDFlYTQyZWNiMjFkZjI2YjE4NWJhN2M0NDBiOWRmMTEyZTY1YTcxNmEwMTFmYzZmNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYTYwYTY4NTAwZjY0ZDRjMTllYjY4NzQxMjA1MzgxMTMyOGE1NTY2ZWE1ZTE0YThlY2EyYWNhM2JlMGE0NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMGEwMzYxNjIyYTkyYmM3NjI2NDY5NWUyZWFiYjNlYTI1YjU1OTJhZjUxZWI4MzZkYWI4NDk0MjUxZDczZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3N2YwYmIzZGUzZTQ5NmRhODM2M2NlNTQzNzZkMjVkNGVjZTI2NTBlZjJjNDFmNjNkOTljMWI5ZDRjMTc5YWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0daf6f8f1b4241e8b73d37d27876202c",
+      "statement": "POST /stop terminates a live trainer with SIGTERM, and POST /prepare refuses while a preparation process is still running.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L176-L214",
+          "version": "repo-lines-v1:sha256:ffd6e86586575793856abad8a33033827cedc0b3398410317198861eb9c0ee9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYTk5MWJkYTNkOTNhYTEyMTk4MTZhNTY1MjUzMmI3N2I2ZTYwMzkyMDE0Y2M5Mzg0NTVjYzM2ZTViMzg3MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MmRkMWFhZWZkYjQ2YzJjYTJkZTc3ODEwNzAyOWMyNmUxZmM5ZTZmMzg3MTc3NDMyM2FmMjVmZDRlZWZhYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3NDFkZmY2ZTg0YzQzYTg0OTVkOTkzMjA4MmIyNjU0OTc0ODdkOGJlYzZjMWZlNDEzMzNjOGY2ZGVlMDdlNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxODY3YjRiMzAyNzFmMWRkY2RiNDQ1NmRkOWYxODJhNzYyMGIyOTIwMTUwMzE2NzA1NDUzZWEwZmUxNThhNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db433a439a004f5a82dabcfe45ef8597",
+      "statement": "A run whose status is running or starting but whose recorded pid is no longer alive is reported as interrupted.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L110-L116",
+          "version": "repo-lines-v1:sha256:70168d26ef68697848aec8095a8d7440af4dccb918e45fbfa53a980e4db82d9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E1ODRiNDg2N2ZkN2M5YTU4Njk3Y2Q3MDI3MmQ5ZmRmMWRjZmM5YjVmYWFlY2I2NTFkYTM5ZTRiNWVlOTRlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMzMTQyOTZiMDlmYTBiOTkxNmIyOWI0YzhjNDg0YTU2YWMzNjIxYWQyZmYxYjY2YzVmMWZkZTAxOGVjYzZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQzZWM4ODRiYzQ3NzM3MGIyZDQ4NDg2YTliZTA2YjY5NTRhNzMxNGY3NTk2ODg4YTY4YTg0MjI0YTg0MmIzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNiYzUyNWY5ZjdlMTc5ZDk4Y2EzNzg5ZmEwMTU3ZTg2MWYyYjE0YWRhMjBkZTg0NTQ0MDYxMTIzNGRkNjEzZSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L34-L39",
+          "version": "repo-lines-v1:sha256:235cdc2fa7b041b95d43fa05a75f827fe3ccc89d9253049f46e9b6a0c1a7b046:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2MTEwYzkzMmFjMjE1ZGFjY2U1MTQyMWUzZDE4ODMyMDYyOTE1YzBhMzE0Y2EwNmUyMzZmMTI5MWVhYzQ2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBlMmE0NjUwMDk1ZmE5NWQwZTJiYjQxYjJkYjI5MDk0ZDM0MDRkMjhjZTEyMzM5ZWM4OGJiNGI1YzViZThmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU3NTc1YzNiNzc3NmNmMmY5YzJiZmJjYTQ0ZjIxNDgxM2E3ODI3ZWFhOWMzODQ1NGM3MDNiNjg5YTc0NDM4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI3ZGMxMjdhMzhhZGQxN2M2ZmQ3NTQ0ZjAwMTY0NzQxODFmNmJmZWY2N2FkMzhlYjliNTc0NzkzYWI2MDhlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbfb99c1072d402fb5a971e8ae1f83e5",
+      "statement": "Run ids are accepted only if they match ^[\\w-]{1,64}$ and name an existing directory under corpus_runs. Otherwise the request fails with 404.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L23-L23",
+          "version": "repo-lines-v1:sha256:03059e0cd17acf4d42fd4577eff1edc8e869ea53ad559b85541f71423dc64eec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMwNTllMGNkMTdhY2Y0ZDQyZmQ0NTc3ZWZmMWVkYzhlODY5ZWE1M2FkNTU5Yjg1NTQxZjcxNDIzZGM2NGVlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMwNTllMGNkMTdhY2Y0ZDQyZmQ0NTc3ZWZmMWVkYzhlODY5ZWE1M2FkNTU5Yjg1NTQxZjcxNDIzZGM2NGVlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM3MGE0ODdiODFhYTc5OTFjZTQ5ZjM2YTkzMTM5MTQ0NTcwNGU2Y2RmM2ZmOWM1ODQwOTE3NjFlNGMwNDExMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzczNjgwMTdiYzk1YWM5YWIzNWI3Y2U0OTU4ZDc0NzEwMjljNDZkOTQ4MjFjOWFmOTg2ZDFjMzlhYjA1YzA2YyJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L91-L94",
+          "version": "repo-lines-v1:sha256:ca114011d753ef05afb3dd0400f8eec46d3ebd010007870c371473847c1b3b16:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJjYzUzNDkyMmM0YTA1MWM2Y2YwN2MwZWZiYjNjNDIwZmQwZTg1OWRjMTllODlmMGVjMGZjMTUyMWM4OTU1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzODk3ZTI5YTQwNTNlMjhiMTNmNjU1MDAxZjgxZjVmZWMxMjJjZDdiYjBlMzhiMTI2NWMwYWQwYmQ4MDRlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMxYjAwOTZmZTg2ZjBjNGU1OGNiZGUxMjFiZjlhOGE1ZDc1ZmIwYzI5YmJmNjI4MWE2OGVhNWE1ZGMxMDJiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUyMWM3NmEwODdhYmRkOTczNDlhZTA0NDM5NjM0YTI1OTliYjc5YTg4NGIyZWQxYzJkZjFiNmIyODk0YjhkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23c3c59abd2d46e9bffcb35c6d05eed7",
+      "statement": "Run metrics and evals are read incrementally from JSONL with since/next cursors. An incomplete last line is left for the next poll and corrupt lines are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L216-L227",
+          "version": "repo-lines-v1:sha256:ab20fc78388224f284dd3837c6307a3d3d6b4942673f36803bf50cec3e43e141:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NjEwNDk5Y2ViNTEzN2E0Y2M0NTE4NmY2OThhZTc2MWNkOTI5YWFjNjM0ZDNjZGQ2OGYyOTk1MWMwZjY2MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NzAwYWM1MDFmNTBjYTI0NzU4YTZiZDVkODZkMDg0NWE5ZGJiMjExMDNiZDM1ZTk1ZGE2YWEzYmZjMmM5OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMjJhN2EwZTQyODM0ZGQ1NThhZDIzYTZiOTVkMzFlNDc1YWU5NGUxNjg1NWY1NjEyNTcxOGE1ODUzMzlkYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNDcxNjkzOTliZTQzNWRkYWMzOTYxYzY2ZDUxMDYyMTQxMzliYTIxMjIyNjMyMzE3YWY0MTBmMDVhYjZkMWYifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L49-L68",
+          "version": "repo-lines-v1:sha256:0728f0b63f3f045f3ee6f284b486201101191eaeba307c9b2fc4e052222f736f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NTJkNDczY2YzYjk1MjlmZjJiYzE0YjQwMDM2ZTllMmJiMWNkNTU5NmY3NzBjNDk4NTU2ZDYxMjc5MjhkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YzZjYmMyNmRlNzIwZDljZDk1Y2YwMjRiYWE0ZTZjYmM0ZjczNDUxYmFkNjY0ZTc3MzdjN2FjYTNkNGJkMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2U4NDg3Yzg1ZGZkY2Y5ZmE3YjkzYzc0NmM5NDYyNWFlNDdlMTIwYzc5N2U3OTFlNzM3ZjllZDdmZmM3M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxOTk5MzMzMzZjZTlhODE3YmE3YjYyZWZkYzg0MmM3OGY0OWUyNGQyMjg3ODFkYzgzMTA1OWU2OGM2ODZmNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b0ac6d46f144c918fd5359afa0d9755",
+      "statement": "The tokenizer and the latest checkpoint are cached and reloaded when the file mtime changes, and only one run's model is kept in memory.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L81-L108",
+          "version": "repo-lines-v1:sha256:557b7cf5d3e132d98cbd2aa4a201bd31b13f340649d2fc2da6abf8069d85d4b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODQ5MDliYTkxM2E2ZDdjYzhkM2YzYWNmMzhkMWFjMzVmZTk4NjgxNTE5YjA0YzdiYWMzMTk4Mzc4ZDg3MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMTkxZWQ1MDQzMGFiZjQ1MzViMGJkMmMxODg4OTNjM2E3NjkwOTUyYTQ0MDI5NGYwNWJiMTI1Mzg3M2NjZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhYWFkYjlhNzQ3MjA5ZmMyM2U1ZmQxZmI4M2IxMmY0NjgyNDFiOTM1YjU2MDI4MDJmNjUwN2QzYWU4OWViY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhY2ZkODBjODBiY2JkZTg3YTI1NzFkMWQ3OGYzOTJlZmQ3NTlkYTdlYTMxYjk2ZDk4YjFhODQwMjkwZDQ1ODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40b2e76209f94aa198ecdf34a9777a13",
+      "statement": "POST /generate continues either a text prompt or an explicit id list, starts from <|doc|> when empty, and returns per-token probability, entropy and alternatives.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L255-L285",
+          "version": "repo-lines-v1:sha256:8bed9197cbb8463ecfd106346975d265012b23aa9d6d5d585f2ff971d78bafba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNWJiM2VmZDQ1OTBhNWI0MGQ0ZjI1Zjg5YjNjYzkwMzZkYzZhZTU0NWRiZjkwYWRiYzNjYTBlMGZjMTQyODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMjFlZjMwY2M1YmI4MDE0OTE0M2I0N2NjMjdlMTdhNDQ2YTZhNzI2MDkxNGJkMWIwNTVhMzE2MmU4NjkzZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwYjkyOGZmNThkNGEwNjNhZjAwZTE0NzJmYWU2YzQ0MDNlMjI2MzVhZTNiMThiOGUzNTYyYjRmOTk3ZmEyNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNGMzODJmMzhiNmE3NDE4NDBiMDkzNTY0MTUxNzBhN2NiYjQ2ZTBkYWQxNDBkOGI0NTE5YzVjYTI0MDUxYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c354829f7c394e30b1bdf7cfc5122baf",
+      "statement": "The corpus page polls once per second while a run is active, using stored metrics/evals cursors, and ignores errors so it survives server restarts.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/corpus/main.js#L142-L165",
+          "version": "repo-lines-v1:sha256:c6ac48b2a865236f3a18c36ab6f77e798c2f9a6e880c14e9d82088672e6bfb52:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MmQwOWRlNTc1MzY2NmZjYmIyYzhkYjJkNjU3OTA0NWFkODMzNjA0MzlhODhiZmViZDUyMTdhYTI1ODk3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZDE0MWY1ODZmZjNiY2JjNjUwNmNmY2JiNjE3MTQ4ZjkyZjAzN2U3YWEyODcxZDRkY2E4N2Q1NzVmZDE2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNTQxOGU5MGIzMzlkMjc3NjRiZjg5N2ZkMzc0NGNlMDJhODA4ZWE2MGEyOTk0ZDExMzA1N2UxMTNhOGNlNzgifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/static/js/corpus/main.js#L514-L528",
+          "version": "repo-lines-v1:sha256:e84980c2e4d790b2608c4cf0698f0dac67a3340ccc393d48a9684f8eb78704e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNTQxMzQ2MjYzYTQ4MTBlNWFkMmQ3NTNjZjcxZGM0NWIzM2I2ODQ4MzQ1ZmU5MWU0ZDgyMDcwYWYxYmU5MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZjM4YmE2NGViMzFkODlhNjBkYzFjOWM4OTljZGEwMmI5NWM4ZWFkOGZlZTQzYzY4ZDg1OTQ3NGYwZWZmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMzdmNGI4ODk1MzBkNjMyOGYzMGFlNTIxMWEzMGNhMmM2MTZhZTIwNWI1MjNhZGYyZjU2ZDg1ZGY3YTlhMzUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

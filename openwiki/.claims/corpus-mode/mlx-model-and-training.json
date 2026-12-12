@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:96ee67aa7cfe2fe026bbe28c7fd70a914a8358bc7be73dffe1582a4b4426df92",
+  "claims": [
+    {
+      "id": "claim_46134d4377e2453fa70587c22105008e",
+      "statement": "PRESETS define tiny, small and medium GPT sizes as (width, layers, heads, context), all with a 256-token context.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/model.py#L13-L17",
+          "version": "repo-lines-v1:sha256:cae2a298297011c2f7ed3e1cf7a51eaa9eeb9c6ecbf4edc4a88f51b0a2561ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIyNzQzZjY3NmI0NTk1NGVmNzZhZTM4ZGI1Y2Y4M2ExOGQ0YzcyM2JiZWIyYzdkNTVhOTVjOTRiYmZiNDk4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBlMTNhMDQxMjQ4MzE2MGYxZjg0MmVhMzA0NTc4NmNlOWQwMzNhMTdhYTA0YTdlM2ZlMDE5MzY3YmJhNGZhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMxZjAyZmQ3ZWMxZDQ2MmMwY2I4MThiOTQ4ZmZlNGY3MTViMmMyYzQzMjYzMGMyMzJkZmUzNGQ0Mjc0M2ZhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_582a3b532ce84509be37f5412bafa3ad",
+      "statement": "The MLX GPT is a pre-LayerNorm decoder with causal scaled-dot-product attention and a GELU MLP, and its output projection reuses the token embedding (tied weights).",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/model.py#L29-L64",
+          "version": "repo-lines-v1:sha256:959c68f3e060170b3a2c8f2db463107133c2205f5c717f27c693bafa1ee577ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMGM1NGNiNmQxN2VmMDRhZDIxZTY5NTg2OTUxZmViYzgyODcyMjgwNzIzMTkwYzY4N2U4ZTQ2YmVlM2M0M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZTUyMTk4ZjljNDM4MTQ3OTY3M2E4OGExOTYxODA2ZWJmNzVjNjU3NjdhYzcwY2Q2MDkyYjZkNDE3YTgxNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzYTYzNWIzOTYzNWU0NjQ5NDVhYjMyMmZhZDViYTg5YTg2ZTMxMzBhZjEzOTc3YTY4MDQ5YWRiNzQzMTZlNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlYWEyNzk3MjNlOGI5YWUzODdkOTNjNjdlYjgyNjk4NzE3NzI2ZDViYjFiMWMyNDYzZDBhMGU5N2E2NWIxNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b0bb01dec1c45ecbf0a5fdd5d616b92",
+      "statement": "Checkpoints are saved atomically: weights go to a temporary safetensors file that is then renamed over weights.safetensors, and config.json lets load() rebuild the model.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/model.py#L72-L84",
+          "version": "repo-lines-v1:sha256:908838b52a6f2d77a845d8cc5083867693c3d4593f1acd8605c8231e188973af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZGIyNDY3M2RjNTJiMTZiMmQ2OGQ1ZTk5M2UwZTRjYzk3OTM2NjlhMTQ2NDVlZTg4ZWIwZGY3NzNlZGM4ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OTg5MjY2MGFkN2JjMjkxYTYwOTdkN2Q2MjU5ZTU3ZmI0Njg2NjdhYjc5Mjc3Yzc2YTJiZmI5YmQ0MTNmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzODJlM2U1OWU0NDk5YjAzZmNjMDM5YWEzOGJjODkzYmI1NWNhOWI5NTQ2MThjZGI4MzU0NzFiNTUxMGEyY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNTRkODNjZTBlNzdiNTQ0MDdhMjA2M2RiNDhiMWZjYTFkZWRhYWJhNGYxZjNiNTY3YjhhNTBkOGI5MGE3ZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42bab0eb44fd4b6188e809de79e949ae",
+      "statement": "log_probs only uses the last `context` tokens, so sample() can generate beyond the context length. Each sampled token records its probability, entropy and top alternatives.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/model.py#L90-L134",
+          "version": "repo-lines-v1:sha256:ad2c82a2a5766840fe92f86910048cf70164d1b174b169d4307ad70f27f8f88f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzgxODdjZWEyMjRjMDJkMGU4ZDExOWY1NjhjN2VjNGQzZDk3OTIwYmU4NmE3NTE3OGVlYzBiNjI3MDNmOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYjk1ZDNmZjUyY2E0NTU5YjZjMzAyODkxN2UwNTQxMTljZjRhNDJiNzU2YzMzOGZjYjYzZGFmYjUwMDc4NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_corpus.py#L38-L50",
+          "version": "repo-lines-v1:sha256:4732ae53a521feb8b40a9b827a816dec6a46f8f8334c5e7089cc9131fe52b800:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjdlYzZiYjg1NDU1OTUzYTU1N2U3NjZmZWVlOTIzYmQwNDA4MjhkOTQyNDdiNzk1MTc3MGVhZjdiYWQxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjlkZmM5OGU2YjAwZDFjN2Q4NGUxMDVmMGNiMjdmNjBkMGZkMDkxYmE4ODJkNDgyN2EwNjJjN2IxYTFlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZTJhYzVmMzE3Y2E2NDMzM2ExNTJhMGM1ODZiNTIzMjJjYmJjNDI4NzcxMTFlN2Q5OTFmYzE3NWM4ZTY4NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5876a30bc22044748693d68c1ed7bf87",
+      "statement": "The training learning rate is scheduled by elapsed wall-clock time: warm-up over max(3% of budget, 3 s), then cosine decay to 10% at the end of the budget. Training uses AdamW (weight decay 0.1) and clips gradients to norm 1.0.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L81-L107",
+          "version": "repo-lines-v1:sha256:b954e989aa4627bc4f06e19042e9da6898aed30ddb6645e5919af16043a7f5fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYWFmMDVjYTlkNGI0YjNkMTUxMjg2OGExYjAyYTVmNGFjZWRmZDgwZDkxYTdmOTQwOGVhOWFmZmVkYzRlYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ODA5MjgxYjBhNGIwNmI3OTI3MmZkOTYyMTZjNjZmNWZiMWYwNmVmZjEwZTE5NGFiMjAxNDJkNTUzNWQ3MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZDI5YzMxNWE5MDQ4OTM4NDVjZjQyZmEwMzA2OWU5MWZiOWQzMTZjZjNiNjNmMzk0ZDYxOTU4NTJiM2ZiYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiODhlOGQ4NmYxMDNiNWQ0MmQ4MDYxNDVlMGVlODY5ZTQ4NjQ1MGQ0NWFiNmE4MjdlZTViYjhhOGY1NTYzZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d48b7403c55b48b4be3b291f7e5a805d",
+      "statement": "Evaluations run at start, every eval-every seconds, and at the end. Each appends validation loss, fixed-seed prompt samples and per-token surprise on held-out passages to evals.jsonl, then saves a checkpoint.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L109-L139",
+          "version": "repo-lines-v1:sha256:8df23f6af830c4363095f19d07360b957785a81ed0d183f20f4902b8c58087a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNWE2M2U2ZDRlMjI2MDQzOWNiOTllZWQwMjBmNjllYTE4ZjAzOTY4NTk4ZmU5NjBiOTE0MmQxOTJjODNiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNTQ2NzY0Yzg1MWNhNDY0YWU2YjhhMTRjZTc5MGIyMjVhM2M4ZWI2MzAzMDIxNTcwNGQ2YzdlMTdjYzQ1MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3OThmYWFkMjg0YTM3MWM3OTc2YzlkNGNhMTA0ZDg1ODJmNDdjNGMzOWY5MTYxODEzZWEyZjY5ZmU2NTQ1NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ODlkMDY1MjFjNzBkMjExZjY5YzQ0ZDUyMjcxZjI5ZTQ0YmNjMTBkYzJkMWQ3MWNhYmU5OTg2ZGM5NDIwY2MifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L150-L178",
+          "version": "repo-lines-v1:sha256:c2956409ef26d371211552ba67565d42c3bc1bc35b710418fcc9557d6199ba07:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMzBmNmExMDdiYTZkNDcwNjM3NWM5OGI5MDU4OTI2Yjg4Mjk4ZjZjZmY1YTJjNjYzYTExNzcyZGY4YzQ2MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMjRhN2QxNzMyZjY3MGFkYWMyMDA2ODk1YjMzMWJhMmNjNjllYjFkZDBhMTEwNTI0MmU4NDg5NzYyMzM4NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNWFhMDUwYjVhODUwMWUxODRhYTBkNzNmOGZjOGI3NTQxNjA5YWRiMzlhYzMyMWM1Mzg3N2QwYzM3NDk5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MWQ4MjcxNGI4YzI3ZjljNGMwOWRkNWJmMzBhMjhjYzI5Y2FkMDgxNmY0ODg5ZDNiZjBkMTk5ZWFmMzI5MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_988fb67ce91a462b90509aef45594278",
+      "statement": "status.json is replaced atomically via a temporary file, and metrics.jsonl gets a training-loss record roughly every 0.5 s.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L164-L173",
+          "version": "repo-lines-v1:sha256:08a8afe611e4d043af21a57c15b17b8cfde6308c9f1c89f6f9c022d7803fea32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZTM2ODFmMDA0MDA4YWY0MzFlY2U3NGJhNjhlYWU1MjQ2ZjA5MDEzNmU2YWE4NTIyNDdhYTNlNDAwYzg4OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NzFmNGZjMmZlZGQ2MDlhMjVkM2VjNjdhZTVlYmQ0ZTEyM2NiNWJlZGIzYjY0Nzk3YzgzOTY3ODIxYWZkZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NmNkNTQ3NDFjZTg0NTQ5Y2RiYzg1MjcyMDI0YjNmODlkYTRlZWU5ZDI0ZGM2Y2IyMDQyOTBjMGZiM2NjZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNjg2NDFmNDUyOGM2YjExODE2OGFhZjkwYTE2YjlkYjk2YWQxMWRkZmMzZjY4ZTU0YTdhOTkxYzI1MDQ0OTIifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L42-L45",
+          "version": "repo-lines-v1:sha256:ca809edc731d575bef5692d312c89d4c07b595bbe44092750c68caa923b8135d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNTJhYzc3ZmZlNTY4OGU0YzA5ZjU2NmU2ZWIzYzYzYmRhNjk2OWI5N2IzZTYzZmVjODg0MzBmZmY2YTVjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY3NzIyM2I4MWZjNjQ3OTkyZGQyOTI4ZDk0ZWE4Y2ZjMmE0NmM2YzNhOWRjNDIxZTVkMzVmOGQyNzdjMTlmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JjODU3OTRmZDZkNWVmN2E4YWM1MzdmNTIyMjZhOWQwMGU1NzE4NmFjMWRmOTZkMjJkNDc3MDI0ZDZhNTMxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQxNTc3NmE5OWYxNDE1NjU5ZGUyNmViNGRiMjYxODYzZmExMjE5NjY2MGM5NTc4NTNhNjMxMzE5YmZkOWI4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4e713d06de74045948d9fafa51a1723",
+      "statement": "SIGTERM/SIGINT set a stop flag. The trainer then performs a final evaluation and writes state stopped (or done when the budget ran out). Exceptions write state error before re-raising.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L177-L187",
+          "version": "repo-lines-v1:sha256:e1539050c251d983ab2ee99f40973a1f344ce144e10072c93920d10b70822403:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOWFjOThiZjFmYjMzNmNlYzBmMTJjMTExMGE0YzQzMmI2ZDNlODk0M2IwYWNiZjU2ZWJiOTUzOGJiOTIyOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiOTA5NDBjODk1Y2YyNGM4YjdhNWIyNjc1Nzc0Mzk1ZTgwNzlmMmFiYjZhMjgyYWE1MTJlNWRkYTU0MDZiZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNjg2NDFmNDUyOGM2YjExODE2OGFhZjkwYTE2YjlkYjk2YWQxMWRkZmMzZjY4ZTU0YTdhOTkxYzI1MDQ0OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NzIyYjhjNGYyODMxYTA4YTZmZjE2OGQxNjUxMTRiNmZkYmFjZjk4NDIxNTM2NjI3NzY5M2JkY2IzYmQwMjAifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L34-L59",
+          "version": "repo-lines-v1:sha256:f7a23d71a683a0f3996899eb71a5f76bfd093c7ee549ed8e27b4bfb27db2d3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NWUxOTEwODk1MDE4ZWY3NmVkNGYwZDBlNmRlZTgxYWY2OGRmYWIxNTg5MjUxYzhlOTA1NjI0Y2Y1MDhhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZmM4Yzk4YjAxNzBkNjA4Yjc2MWIwYjhhYWMwM2IxZmI4NjZmMzczNWM3NDgwZDNhOTExNTc2OGI3NWFjY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOTU5ODJmODAyNzdjYzc0YzdjNmU4ZjJhZGE1NTQ4Nzc1MTNiZDI0M2M1YmI0YWU0NTg2OWM3NzZkYWMxMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNGNiMzhhOWZmOWQ3MjI4ZWNmYzhjNGIxNWMzZWNhNGY5M2MyYzFiY2UxODBmZTViYzI3MWViOTIzMTE1ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07284029e20f46139490794c2e2660db",
+      "statement": "If the prepared corpus or tokenizer cannot be read, the trainer writes an error status and exits.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/train.py#L63-L70",
+          "version": "repo-lines-v1:sha256:870115259b341ffd1e17c24720b56a0199586580f519d11a99bd6a10beb04f80:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRhNWM2NmUxN2IxNDUzOTc4MzRiOGM4NTRkYzQxOTNlMjEyNTE4MGE4OTk2YTE0YzMxODgzMzI2YjJlZmJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZkYmJmMTY1ZWNiYTE0NjAwM2VjOWMxMGVmMjdlYjEzNDcxMGZlOTE1Yjc1YjNhNzE0YzkzOWY0ZmE5NzVkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM0Y2IzOGE5ZmY5ZDcyMjhlY2ZjOGM0YjE1YzNlY2E0ZjkzYzJjMWJjZTE4MGZlNWJjMjcxZWI5MjMxMTVkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYyMDcwNTNkM2VhMTEwYjZhMzMwOWZmMjM0NmM1YTMxMWQ0Yjc4YzgyYzFlN2UyOWViMGUwYThkNzY0M2QxNCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

@@ -11,3 +11,4 @@ wheels/
 
 # downloaded datasets
 data/
+/.agent-shell/

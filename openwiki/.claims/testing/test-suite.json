@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c126896137cae9b5e4e73b5eb5f8e24610fc2ad89f7b603b03e620adcdadf0da",
+  "claims": [
+    {
+      "id": "claim_5865d61e1deb469c83fcea9160bf859d",
+      "statement": "The gradient checks perturb random parameter entries by ±1e-5, compare the central difference of the recomputed loss against the analytic gradient using a relative error, and report the worst case.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_gradients.py#L10-L23",
+          "version": "repo-lines-v1:sha256:48c3c59356aa7462bd51235134ac18c0e44bf44d4886a0ea97c3ca38722f4a27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMmRmYWU1ZWFmMTFlNWM5NzkwMmU1ZjhiZjRjMzg3Zjk2YTlmZGU1MjZmMDYyNmEzM2UzMWI1N2Y0OGJiMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MmQ2YzQzOTQ4YzE1ZjY1ZDg0YzViMjFhNDBjZTY4NTNhZmE5MjEzYjYwZGZmMzMyMmJlM2YzMTM1MTIxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZWRlZmVjYTFlNGE4YjQ4NDA0OThmZmYzNDU3ZDQ3MWI0Y2E1NDEwODliYjY1M2Q0MTE1ZmEwMzQwMDRmNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZDZkYWEwNDUyZWVjN2EwOTYzY2NjNTIzY2UwODU4MmUyZjUyNjE1Y2IyYWRiNDVjNmUzMmJhNDk4ZDZlYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fcdb036b31e4db4bf2b1b9aa7e7ffb3",
+      "statement": "MLP gradients are tested for all four activations and CNN gradients for 3x3 and 5x5 kernels with tolerance 1e-6. Transformer gradients are tested for two configurations with tolerance 1e-5, including padded targets.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_gradients.py#L26-L62",
+          "version": "repo-lines-v1:sha256:879e8bac1907268a706368f9dc477bd3a1691efd0ec19d355dcc38074993bfe8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxODhmM2M4ZTFkMzEwMWNmMjhmMDBiYjlhYTA1ZDkyOTI4NTY4YThkOGZjN2VjZTIwN2JlYTVmY2QyNWY4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZjMwYzRjOTZmNTBmNTdlN2M3NmM2ZmVhMTU4Y2Q0NjE2NzYzZjExYjQ1MTQxMzRmNGVjY2E5ZTJjOWQ5ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmODhmMjE5MzQ0ODFjNzYyODI1YWYwNzQ5NDMyYmVlYjQ3NmZkN2E3YTI3YzVmMmY0YjkyMTIxNzYyZDQ0MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5453061fb9994475a065e93c4df86992",
+      "statement": "The corpus cleaning test asserts de-hyphenation and reflow, citation-marker removal, repeated-header removal, table-debris rejection and reference-list cutting. The language filter test asserts English is accepted and German rejected.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_corpus.py#L14-L35",
+          "version": "repo-lines-v1:sha256:89d04995f4062017099f00d8ac8b2b952711c7adcf421f3a135bc5054f6eb9e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWRiNDI0NWUwY2ZmNTY2NzA0YzY2OWQyYzY1YWU2OTIyNDk1NzA5MDdmNzZiYWY2N2U2MmZmODA0NGVlZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YzZjNWFlMmZmNjY2YTI5ODliOWY5NmI0NWZkYTYyZTc4M2FmNTc1ODFhNjk5MDA3Y2IyMWU4OGYzYmQ2MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxNjY5NzQxNTNmN2NhZDUzMzE0MDU1MmNiNzY0NWI3NTRlZjIxNGY0MGYxYjgyODAzNDc4MzQ3NWEyYjNhNWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7204b006ce24a6281547588ed381712",
+      "statement": "The MLX model helper test is skipped when mlx.core cannot be imported, and checks score shapes, top_next ordering and entropy bound, and sampling beyond the context length.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_corpus.py#L38-L50",
+          "version": "repo-lines-v1:sha256:4732ae53a521feb8b40a9b827a816dec6a46f8f8334c5e7089cc9131fe52b800:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNjdlYzZiYjg1NDU1OTUzYTU1N2U3NjZmZWVlOTIzYmQwNDA4MjhkOTQyNDdiNzk1MTc3MGVhZjdiYWQxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjlkZmM5OGU2YjAwZDFjN2Q4NGUxMDVmMGNiMjdmNjBkMGZkMDkxYmE4ODJkNDgyN2EwNjJjN2IxYTFlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZTJhYzVmMzE3Y2E2NDMzM2ExNTJhMGM1ODZiNTIzMjJjYmJjNDI4NzcxMTFlN2Q5OTFmYzE3NWM4ZTY4NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d728719b62bf4a6986764e86c369f9f4",
+      "statement": "pytest is provided through the dev dependency group.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L23-L26",
+          "version": "repo-lines-v1:sha256:7a7918ae873b76fc6b26194694b463580f014afb236281c7d2dc100ab28836be:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJiNzQ5OWIxY2UxYzRmNGIyNTI3ZjNhMzI4NGNhYzZiNmExZTNiZjQ5ODhiNTY3OTgyYzNkYzhlOWExN2YyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFhMzcwYTI0NDEzNGQ0ZTZmYmM0Yzc5MzMxNzAxZGMwOTgwNDkyZmYxMGNkY2JjMmQ4ZjdlNDM2OGE4NDU4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d375db35051b5a680863361e7a27328301f05680f6e7d554feae13a82334308a",
+  "claims": [
+    {
+      "id": "claim_011454449d8a41d5b0ae1726a471352a",
+      "statement": "The project requires Python >= 3.14, installs mlx only on arm64 macOS, and exposes the console script learn-neural-networks mapped to learn_neural_networks:main.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L1-L26",
+          "version": "repo-lines-v1:sha256:82c1c40cf1d19a5d85c1dba6479e673abea964c603d203056c9f7b525134280e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/__init__.py#L4-L7",
+          "version": "repo-lines-v1:sha256:626a473a97b505d7630adc24f5ccb6f2c60c024c5c95f6c364bb84663861d6da:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBiYzUxMjY1ZGEzYzQ5NGJkZDI5NDA4YzBlMTc3NjY1YmZlYWQ2ZmQyNzkzNmYwNTlkMmM1NTdiMTlhM2NlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRkZjkyZTZiNmUwNWYyYzEwZDUxNjE0NTZhODVkZGQxMWIxZGQzMDBmMTE2Zjg3NTE3YTRkZjc5ZmUxZjFjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBiNTE1YjA2MzM0MGZjMTA5NTI3N2NhMDc4ODM1OGJhNDgzYTg5MzllNGYwMjUwYjBiN2NjYjM0NWYyZWI4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0125033e19e546f8aba285c8d2cc0800",
+      "statement": "The server CLI accepts --host (default 127.0.0.1), --port (default 5050) and --debug, and runs Flask's built-in server with threaded=True.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L446-L455",
+          "version": "repo-lines-v1:sha256:39da00887290577f62959528cac167a35b9b2e35d99e181f94a3d9552f1d7e8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYmM1MTI2NWRhM2M0OTRiZGQyOTQwOGMwZTE3NzY2NWJmZWFkNmZkMjc5MzZmMDU5ZDJjNTU3YjE5YTNjZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNGU3ODRlNGQzZTdkODhlZTY5MWViNjJkOGU0ODQwODYyNTQxNzMzYzg2YzZjNGExMjQ4MGM4ZmUyN2NmZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_62a0ebf82f9f41b59aeb1bbcc7f52caa",
+      "statement": "LNN_DATA_DIR overrides the data directory (default: the repository's data folder), and LNN_CORPUS_SOURCE overrides the corpus source folder. Both are read at import time.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L35-L36",
+          "version": "repo-lines-v1:sha256:b304f605f73b39f04269c9b18286cacdb3680b6fa80d9758b1cf9f259cf4efa8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2ZDU5MjFkZDYzZDVmODhmOGRhNDkxMGMxNGExMDNmYmYzZGI2ZjcxYjQ5NDcwMTJhNWRmZDVlYzZjNzU4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNlMjkwOTRmNzAzODM5YzNlZTYwNDExNTQ2YzI1NzQ2ZDI1YTU2Y2UzMjZjYzU1NjViNTQ0ZTUyNDNlODQ0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjkwMmQyYjNlMjkxYzMwOTQwZTg1ZmVhZTZhNGUzMGUyYmRmZTY3ZjA0ODIwYjFmMzEzOTFlNWIzNjVmMzNlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNhY2Y2OWRjNjdjZWViYmJlNzNkMGFiNTE3NjY1ZTdmZjM1MDY1ZGJhNTBmZDIzZTA3NjM4MWFkMjdlMGYzNiJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/datasets.py#L28-L30",
+          "version": "repo-lines-v1:sha256:da7394ff5bcd2d7370c7f1959ea9423ce5d689abae1c3f97dbae57959307ed9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQwOGU2MmU4NzI5YTZlODliMGJmMjMwOGZjZjYyZDYxZTc4NzUxMDk1NGVkYWU3MjRhZmU5YTNlMzIzZmQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYzZjU0OGQyMTExOWFlMWM4MzRlNTA2MmE2YWViMTFjNzJhZTRkYjkwNzY4OGZlZDAxZGM1ZGFmOGY3Njc0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMxZjAyZmQ3ZWMxZDQ2MmMwY2I4MThiOTQ4ZmZlNGY3MTViMmMyYzQzMjYzMGMyMzJkZmUzNGQ0Mjc0M2ZhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_117233a8f9a145eeb8ca95b444cdeffc",
+      "statement": "Corpus outputs, run folders, child-process logs and the preparation status file all live under DATA_DIR.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L143-L151",
+          "version": "repo-lines-v1:sha256:aa740ad1f6536f9918e15186a7699d0d55c241da10cfc6feaa4634ac8bb4f8ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEyMDViNzk2NmEyYWFkZTllOGEwMTE3NGFjNjU1NmI4YWFhYTlhNmQzYTg0ZWI3MWIyYzEyYTg4M2MwNzA2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlY2YzNmRiNDNkMDFiMGNhMGQxYjIyNjgzZDUwMDI1NjFjYTVjYzJjZjBjYTdjNjg2YjdmMmFkNzMyNWU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYwZTNjNjdmOTE3OTc5MzA0ZDgwYjFhNjc0OGQ1Mjk1YzcxNDY0YWNjMjk3OGFhN2IxOTJhNmZhYzczMjM4ZSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L176-L182",
+          "version": "repo-lines-v1:sha256:35c3cb226e67de3101b9110b53b156c29fe3971700cecbdd54fc25deb932eaba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhOTkxYmRhM2Q5M2FhMTIxOTgxNmE1NjUyNTMyYjc3YjZlNjAzOTIwMTRjYzkzODQ1NWNjMzZlNWIzODcyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmNGVkNTZhMjExMGE5ZDQ5YzZkNTU1ZTYxZmI0YTU4Y2Q0MDQ2Y2JmZjZhYWIyMzk3ZTI2YjM3MDQ5ZTZlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc0MWRmZjZlODRjNDNhODQ5NWQ5OTMyMDgyYjI2NTQ5NzQ4N2Q4YmVjNmMxZmU0MTMzM2M4ZjZkZWUwN2U1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVlNjZkY2IyMzNiZmVkYWY3MDc0YTMwODc0Yzk0MmMyZjNlMGRhOGMwYzFiMDAxMTFiMDhmZjZjNGQwMDRmZSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus_app.py#L21-L22",
+          "version": "repo-lines-v1:sha256:1d23da1aa168ba7fd0907e6534b671227dcedf5f9222bd230646d098ae8c3598:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA2YjdiNjIwYmI2NzgyODY4NDczMWNjNDQ3YzFkMzE3YjcyY2Q3MzZjZmI1ZjU5NDhlODhlNWUwMzhhNTlmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRmMWU3MWI4MjY1MDk2MjYzNzYzNGM2NTVlZWUzYWU4Yjg5YzA0NzE3NWM2NjVmNzJkYzBjZjFmZDU0YjYyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2UxZmYwYjljY2UyNTJjZWM3YTYwMGZmZGIxNWQ3ZDVlYTVkYzAwOGE5ODFkZmM1MWEzZjk3YjdlOGUzNGJiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyMjQxZjlmODI4ZjkxZDAzNWM0NTVmMTI1YzUxZmE3YWNhYjgwNDMxYTgxNDRmNTllNGZjNDVlNTk1OTEwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7eedb2a8a49d40a4870fc512b43ee22c",
+      "statement": "The data directory is excluded from version control.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L13",
+          "version": "repo-lines-v1:sha256:fb8a36947db2640e849f6c194f4d9139133bd37047d2e6dce09ae5a7b13b1397:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZjNkYjU5Y2Y4MDIyMWExMDMzM2ExNjI3NmMwNDU3NjgxYjgyNTU5MDg0ODQ3NzY5OGYzMmRiZDI3MDZmNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDQ5YzE4M2Y4NzI2N2ZmMzZlZTk4YjUyNTE3ZTFmNzg2NzA2MzlmM2EwNjBiYWE4OWQ0MDkzYTU1NWY1OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d81adf77b42649bb983fa3d4a691394c",
+      "statement": "The image mode is a single-user design with one in-memory training session per app.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L104-L105",
+          "version": "repo-lines-v1:sha256:41548acdc270aff762e6605568e6068269c7e690a981e6cab33cdf0b91fa977e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg2ZGQ3YWJlNzg4MzQzNDU2YmIzYWQwNDgzNjZlMDViYzcxMTU0ZWZmOTNlOGUxOTdmYzE4NTc2YjdmZTA4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E4NDYyZjQ1YTQ5Y2JiMjY4ZjdkODZhYmNjZjVlZWU3ZDg3ZjU2NWNhNDUzZTg2ZmQ5NjI1NDIzMWZmNWVjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiNmFmNjY2MzI5NGY3YTMzZTQyMmQ1YmQ3MDc1MjViZGM3NWU2ZmU1N2E4ZmVjMWE2YmFkYWU5MzJiYmUyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU1YmIyNjQ5MTYyODMyNzZlOTc3Y2Q5YzgxNGZlOGI3OTI1NjIxMzZmM2E5NTlhODRhYTkyZGJiOWY2MjEyZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

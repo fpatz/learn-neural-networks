@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:687eac501f1e3823f5080472e00daff72c0effebc85b864df9a4d92a8f4af1c1",
+  "claims": [
+    {
+      "id": "claim_343ac54f62d74c7da58d9d801216199a",
+      "statement": "TinyGPT is a pre-LayerNorm decoder: token plus position embeddings, then per layer causal multi-head attention and a ReLU MLP (d→4d→d) added to the residual stream, then a final LayerNorm and a separate output projection with softmax.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L1-L12",
+          "version": "repo-lines-v1:sha256:e18f1f2106f7f4cdc0f1e8fe0df88b3bada27b18e8bd71040a1b1cbcd4ee1ff6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZTVmNTVkMDNhYzA3YmU1ZjU4OTFmNjg0MzVlNGVjMGYyNGJjZmM3MTlkZmY1MTIyNzNkMDEzYjZmMzRjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L94-L120",
+          "version": "repo-lines-v1:sha256:b6bae833514f1a07ab0853119fb953b6a0d138bd78341932b8273b08ab4af0b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYTgzNGU4YzY5OWEyMzcxYTBjODliYzFlOGUzMTc5NmEzN2E2YTY4NDRhMzJhYzAwZGFiZDczOWQxY2ExMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5NWZmYmM0ZjM0ZDVhNDI0NzRiYWU3MGZhYjM0ODkxYzM0ZDczYjJmM2I5NDc0ODNiMjkzNWRlNTI2NmQyYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YzVjNzcyOGVlZjA1MGZlZjA2OTc3MmY2MGFhNWFmZjgzNWMwMDZhNzRmZDEyYTdhMWY2YzFjNmVmMjNlODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c468de74a1f045a2b3940a9eb5e9ea4b",
+      "statement": "Parameters are stored in one dict keyed by name (layer-prefixed for block weights), width must be divisible by the head count, and the residual output projections are scaled by 1/√(2·layers) at initialisation.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L67-L88",
+          "version": "repo-lines-v1:sha256:3625a3b19453b1f358762c058f61ea323360887408749faba85a0d01da70a167:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ODhlNmNlOGY2MTE2NTIyYjdlYTQ4OWE4NTEzMzQ0MGM2MDE2ZDYyYWQzYzQ2NjM1NzI2MjY4MDkxY2M0YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MDE3NzAzOTJkMDRiMzViMTU3NTEwZWE2MTExNGRjNjc3YzY2ODM3ODFhNWYzYzE5OTVkMjdmY2E2N2M0YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDdmNjgzZGM1YTcwZWQ3ZmU1NGVlZGU0ZmYwODdlNjczZDdhNjU5MDU1NjI0ZWYzM2MxYzY3MzhmYTAzYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMDg5NTViOWRlNzY1MzJmZTA5YTViNjZkYjNmOWRmMzcyZjM0Y2QxY2IwMjkzNzZiYjFiMjVjZWFiZWMxMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00616ddef9ee43b99c24001dd0c04f3b",
+      "statement": "Targets of -1 are padding: they get zero loss and zero gradient, and the loss is averaged over valid positions only, with per-position losses kept in loss_pos.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L123-L141",
+          "version": "repo-lines-v1:sha256:14892dcc153d4439e12f2a0dc14d0d93ca5cc0a2c766f45fb6240a3ce88988b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMjhjOTJjYWRiZjllNjljYWMwN2NhZjc2ZDdlNjdjNzdmZWJhNWU2M2YxMmY5MTk1NjZlMjYwOTFhOGJlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhM2FmZDIwNTczY2NiOGUwODA4YzhjNTBiZWVmYjQ2YWU1OWIxZDZhNTFiZGE5MDAwZjU5ODM4ODMzMzZmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5ZjJkNmMzZTRiNzhkZGQ0NjlhNWYyNDAyZThkNzc1ZDlkNGY2ZmNkOTA5ZjY1Y2M4ZGVhYzA4MjUyYjY4NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMzBmMjMxNGEzOTI3NGEwZjM0ZWUwMzcwZDY0MDU5YmUwNGUwZDczMTU2NDRiNTQ0ZmU0NDAxYmEwMWYzNzYifQ"
+        },
+        {
+          "resource": "repo://tests/test_gradients.py#L56-L62",
+          "version": "repo-lines-v1:sha256:99c398ff7570ee4111d1eb22c7de2c4eec55b41a024a51f00040d46eb17e641b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTcxZThjYTNmZWI1ODA5NmVmYmI4YmU4NWVjZjljNjZlMWU4NDc4NTBmNTZlOGM5NzJkZmZmYmQwNGRlZDUzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRmMzBjNGM5NmY1MGY1N2U3Yzc2YzZmZWExNThjZDQ2MTY3NjNmMTFiNDUxNDEzNGY0ZWNjYTllMmM5ZDllNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFiYjAwNjA2Zjc1ZjMwOWI1ODI1YTQwMWMxOThlYTU3M2JlZmIxYzJmNDA2YjVkNGQ3ODUyNzFiNjc2ZDcwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63c71b2b34184bdd8b447001b832e032",
+      "statement": "The hand-written backward pass computes MLP, attention-softmax and LayerNorm gradients per layer. It records the residual-stream gradients (g_mlp_res, g_att_res, g_x0) and the attention-probability gradients (g_att) for visualisation, and scatter-adds embedding gradients.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L147-L184",
+          "version": "repo-lines-v1:sha256:ac1db95cf571357465e0660549246d71d921a75c49eb6d06b9a6732ad88c77bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5Y2UyZTBiYTI3MTFhZjkwZTU5NTk0NTUzMTYxMGVkN2YwMDcxMTM5NWY4ZDc0YjUwNzAzMjJlMjcyNzZiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYWExODIxOWI3ZjgxYTU0MjI4MDAxNWU5NzNlOWQyN2QyODA3ODQ5MzI3ZTUxOTdiMTQ5ODdhNGJhMjdmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYWMwYmJjODlmMTZlZGFkMTlkNzQ1NmNjYzBjNTM0YjBiODc1ZWMwMjcyN2EwM2MzNzllZjQ4MmYxNDNlMTAifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L31-L37",
+          "version": "repo-lines-v1:sha256:d3f71bd079120e1c46c6f3754b4c1cee735821f89efced357203d3bf72e4d5f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY2YThhNzJiZjM0YWE3MjgwNDVmNDFiY2ZmMDI0NjE2Y2RlMWU1YjBmNGYwNzZlNTQ5YmExNGE2NzIxZWZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk3MWQ1OGI1MTc0OGU4NjdiZmVjMzJkMTkzNWFlOWI1YTVhYTkyYTBhNTdkMmZkZDg4ZWVjY2NjYTQzNWExMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgxOGQ1YzNlZWJiNjU3YjQzYzNlMGExNjhiMmI2N2NiMThlYWI3NDgyZjg0YTBmYmFmMTU5OGVjNmM5NTA0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEyYTlmODVlNzMxZjExZTdlMTQ4MWVkNTQ0NDc3NGRkODc3YjRjYTgyNzM3NTc4MTc2Y2Y4MDNhYmVkNzk4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d1075b8f07146e989c8ab66d0f80bb0",
+      "statement": "Training uses Adam with bias correction (b1=0.9, b2=0.99, eps 1e-8) and a step counter stored on the model.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L187-L200",
+          "version": "repo-lines-v1:sha256:bcb73bbabfbcb55c9e3f033ff6c574f65687157dc54fe85d087cea5e06576286:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMjhjZDVhMmYwMjYzNTAzZmMzMjA4YzM2YjgwMzVhYjIyNjVlYmRmZWNkZTNmOWQ2ZWM4OTAyMjA0NmJhNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDljMzM5NjE0MTk0OWJhMzU1M2MwMmViZjAwZDJmOWIyNzVlZWVmMTFmYmI4ZDBhYjMyZDMwNDZlZjU3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0Njc5OTNmZGZkZThkOTJkYjViMjc2YzIxM2E0ZDg1MDhkZDVkYTg2NTBjMDkxOTllZmNjY2E4YmUwNzJkOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNzM5ZThmNTczOWRmMDdiMzVkODE3MDM5MjIxMzI4MjRmMmI3ZDUxN2NhMTdkNjliOWY5OTQwMjZmNTE4MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5583c0f1fdf4012ba388cb31c0f62e7",
+      "statement": "generate() reruns the full forward pass per character, applies temperature to the last position's log-probabilities, and stops at the stop token or when the context is full.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/transformer.py#L203-L215",
+          "version": "repo-lines-v1:sha256:019b551457e8515d153e628c59477a41ef3bec46ea41d2e1fe220fd08d11c42c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZDUwMDg1YTY3NGE2OTg4YmI3NzM3NGQ1MjA4OGJmOTlkYzZjMzBlZjAwN2Y3YzYwYjcyMWIzMWE2YzNmYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTZiNWNmZjk1NWY3OGVmNTYxYjM3ZmJiZjNjOTlkNDgxYjU1N2UzNDJjNzIxOWRjNTI5NTcwM2U3ODI1Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NmJkZTJjYzQ2Y2NiZTYxOGJlNjMzZDkwMDMxZjgwNTI3ZDIzYmU0OTdhOGI0YWVmYmZiYzlhNGQzNDQ4Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a0367fe72d4486faccee770eb843a98",
+      "statement": "The transformer gradient test perturbs all parameters, pads part of a sequence, and checks finite-difference agreement below 1e-5 for two configurations.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_gradients.py#L48-L62",
+          "version": "repo-lines-v1:sha256:b42b99d50433e32a4cb62464edf55a08e27fba8c527c896cd7eae0e2c1161aea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3N2EwMWJkYWNkNDk4YzQyM2ZkYmYzNjE2MTM2ODllMzJjODYwZmQ4MmE5ODIzMTAxNDk0ZjJiZjJlNjM5OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZjMwYzRjOTZmNTBmNTdlN2M3NmM2ZmVhMTU4Y2Q0NjE2NzYzZjExYjQ1MTQxMzRmNGVjY2E5ZTJjOWQ5ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNDIzZGM2ZDg2MDliZmEwMjQxYmZkZTgyZTFhODM5ODVlNGRjNmFmMzExYTc3Mzk3NDY4NGIyNDFkYWNlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

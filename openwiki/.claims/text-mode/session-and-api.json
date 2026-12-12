@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8906a3733af3f10629c51b33840e9e037b12dbd58b23d4576a5c9d976e7e4261",
+  "claims": [
+    {
+      "id": "claim_40d32bc2fb7d40afb94c76a16693b183",
+      "statement": "Text mode uses a fixed 27-token vocabulary ('.' plus a-z) and context 16. User-supplied names must be 1-15 letters a-z or the request is rejected.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/datasets.py#L292-L292",
+          "version": "repo-lines-v1:sha256:4cda45ba49c0333823773a832c6df7f9f34f2942a12e7adcd8499b3b27b83f1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkYTQ1YmE0OWMwMzMzODIzNzczYTgzMmM2ZGY3ZjlmMzRmMjk0MmExMmU3YWRjZDg0OTliM2IyN2I4M2YxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkYTQ1YmE0OWMwMzMzODIzNzczYTgzMmM2ZGY3ZjlmMzRmMjk0MmExMmU3YWRjZDg0OTliM2IyN2I4M2YxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFhYjRkOTQ5M2I0ZmY1ZDY5NDBiNGZkZDEzZmY2YWQ4MDIzYTJlODA1MGI4ZWVjMDdhMjEwODAzNDRiZjk4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMxZjAyZmQ3ZWMxZDQ2MmMwY2I4MThiOTQ4ZmZlNGY3MTViMmMyYzQzMjYzMGMyMzJkZmUzNGQ0Mjc0M2ZhOSJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L16-L29",
+          "version": "repo-lines-v1:sha256:116567e5a08949155124add200dc17fe14441c2b7ddd496f2efac3dd95933935:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNGYwY2YyMGQyY2U5MGEzMjkyN2ZkNmIxNDk5N2QyMzI5ZWRjZjBmN2VjOGM1OWNlZGVlMWU2M2Q4ZTNmMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NzMxZGY3NjI3YjU0NWY3MDJmM2Q3MjkyZTE3NzcwYTFmOTkwYzRhZWY4NWU0Y2Q0YjMwYmM2MjE3OTE3M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MzE2Y2RkY2ViZDc4ZDhmYjFjM2VhNWM0NWViY2JhMWQxYzdjYTRiNDc4MmQ0YTc0YTBhMzNiNzk5NzU2ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZTRlNjk4Yjc1YThlNGY1OWIyYmExMGEyNzMxYzZhOTcxNjRkMjY5YTA1ODU0MmNhNjcxNTc5NjhkZjc3NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0deb384f3ff94752ad5b92120ac5ab36",
+      "statement": "Building requires the names dataset to be downloaded and accepts only widths 16/32/48/64, heads 1/2/4 with width divisible by heads, and 1-3 layers. The tokenised dataset is loaded once and reused across rebuilds.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L56-L75",
+          "version": "repo-lines-v1:sha256:a6a28acf30ed1da460505049c023440f95cd0ad0ea3a1457d859a2a2bd2b2239:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NGNiMWEyOTVjOTJhMjk4N2JiYjUyMTJkZDQ1OTAyMGMyM2U1YTRiNDNmOGQ0MDgwNTkzMDdkMzQzZjU3ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MDUyNWU2ZGRhNTVkNzFlOWQwM2Q3MGUxYTA2YTFkNmRjZDE4NDBmZmNhYzQ1MmUzNjcyYWVkNjhlNTYxYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlNDBkNzhlNTliZjVhZGIwZDQ0YzNjMThhMDQxODdjOWFiZTVkYmVjODFhY2ViMDdkNzJhZDc3MzExYzAwYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZDczYjBhNTljMTFkYjY5ZDZhYTU3MGQyNWY4YjAzMjc4OGFiZGEwOTI2NDQ0OWMxYjhkNTU4ZWRkZjQzZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_409cc32d3dff423eaff517e39634895e",
+      "statement": "Validation loss is the mean cross-entropy over all non-padding positions of the full validation set, computed in chunks of 512 and cached for max_age seconds.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L106-L121",
+          "version": "repo-lines-v1:sha256:551b366ac634ac73376a3433bfd03d19a4e621cd42f4fb9ed74be6e7007fa95e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZjVhOTVhNDk0MTUxNmU0YjAwOWE3ODVjYjFkYzJhMDBhMjRjYjU1NWUyOTM4ZjJkOGMyOWI4MzU2YTc5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhM2FlNWQ3OTk5MzIzNzk3NDRkMjM3MzQ0OWJiNzQxMThhOWFjYmRiNzkyNmMyYjE5ZmQ1YjNiOWU1MGUxMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZDVjZGM0NDJkYmIzNDI5NDljMGQ0ZTBiODIzMWMwZDQ4Nzc4NzdiMTdlM2QyODM4Zjk2ZDEzNjJiMmY0MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NmNlMmU3NTAyNjgyYTFlYTRjMGI2MDcyNDM0N2UzYjYyMDUzZGUzNjBhNWUwYTAwNDZkODQ3MzdlMTVjZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59c129e0fc714f77889b0bb8cf4480f2",
+      "statement": "/api/text/step performs one Adam step on a single name and returns the trace and loss before and after the update together with the gradients.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L226-L246",
+          "version": "repo-lines-v1:sha256:868456067ca297c7c38af2a40a493629d1f8a61c638aaab10b2d3d76b7412a78:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTk5MDkyZTEwZjRlMjBkNmIzMGQwZGU5ZDFiYzdmMjUxM2E0NjNmMjFlNWYyZTM2MTI3MmFlZDY1ODdhMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjA3ODI4ZDQxZDU5YjhjM2Y0YmZmOWQ0ZWQyZDRkODYyMzRlOGZmOGE4M2U5OTQ4OGYyMjhjNWQzMzMzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ZTFkZDVhNGJhNzdiYmUwOTVlZjY5ZmE5OWU3YTEyZTA3MmFhNmZhZDc2NmRhNzQ5N2ZjZDQ4NzU5YmMyZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZTY2ZGNiMjMzYmZlZGFmNzA3NGEzMDg3NGM5NDJjMmYzZTBkYThjMGMxYjAwMTExYjA4ZmY2YzRkMDA0ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f9082222e654d7d983dedec253b333a",
+      "statement": "/api/text/generate samples 1-50 names at a clamped temperature, optionally from a prefix, flags names that exist in the dataset as known, and can return the forward trace of the first name.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L271-L288",
+          "version": "repo-lines-v1:sha256:ba55487dded1ca9ba82cafb1b7578564bc256b6dabb073fb59c511e0d0a801ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNWJiM2VmZDQ1OTBhNWI0MGQ0ZjI1Zjg5YjNjYzkwMzZkYzZhZTU0NWRiZjkwYWRiYzNjYTBlMGZjMTQyODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYmJkY2M4N2ZjZjYwNDU5Yjg5NGVhNjRmZDQ5ZGMxOTc3NTUxNzQzMDVjZTJmMWNmMjI3YzM5YWMwZmEyZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyM2ZjMGY5YWEyZjMxYjc3YTAyNThmMGQ1ODFmY2ZkYmRkMzliNzQyYzNhZjEyZGQyZGU2YjdjODUzNDNjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5M2M5NDQwOGQ2ODMzMWJiYmE5ZDg1OGY3ZTIyMzBlZjA0MWEyODNkZTQ1MmM5M2QzODlmOTYzNDkyMzE1NjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db693a0fd6314421929ab3c928927356",
+      "statement": "Serialised traces are cut to the real length of the name (its non-padding targets) and include residual-stream states, attention maps, probabilities and, after backward, per-position loss and residual/attention gradients.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L157-L180",
+          "version": "repo-lines-v1:sha256:57b8a90e1c3cbcd0544fdacd156d0f657da251d90efb4d9e0eece31788fa9a06:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZjJhMTgyYzlkYThjZmNjMTg3NjFmNTY4YmU4MzlkNTQ5NjU5YTBlMDlmNzhjMGYwN2IzM2IyYjI2ZmM4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMDBmNzVhY2Y5N2ViNjY4MjNiZWIwMjZiNDFmYjg3NGM0OWQ4N2M5NzY2ODM5OWEzNWYzMmU3Mzg3MTUwNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NmJiYzZlZWZhYWU2NTYyNDBiYWUxODJlMTUxNzdkNjlmMDQ5ZWMzZmZlMTFlZDEyMjVkMWJmZDNlZjI5YWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6700a3e2f1043b8b7455728bb3da24f",
+      "statement": "Only the matrices E, P, Wqkv, Wo, W1, W2 and Wout (matched by name suffix) are sent as weights and gradients. LayerNorm parameters and biases are not sent.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L138-L140",
+          "version": "repo-lines-v1:sha256:c5ab37f8e1716b8d9cb4dcb42813ba086c8350d7ae44eababca797f4313724c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFmZmMwYTc5MzZjZDllMGVhNzZkOTkzMWI2ODY5YmJlYzkxZmM3M2VhNjEyOGVjYjRhOTIyZDlkOTQ2OWE1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM2OWMwNjM5ZGUyNDIwOGNiODQ3MzU1NDM4YjQzMGI1MDhiNDNjMmU5MjkzZDk5OGRiMTczNTczNzk0NGY3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzk1MzhiMGRkY2ZlOTYwY2MzZGRmMWQwMjVhMWNlMjBjMDdkYmNjMWE5ZTQ0MzdiNGFkZmIxZDQ3NTE2ZmE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYzMGZmY2VkZTA5ZDI5NTkwYTNkMzhmODgwNTQ3YmRkNDMzYWNmMGI0MjdiMGZlMjQ2Yjk5Y2JhZjg2ZThmZCJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L18-L18",
+          "version": "repo-lines-v1:sha256:d4255a68d1424128cf09782d8fd721b17830623d2a3f54d9a013ce69f68a0502:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQyNTVhNjhkMTQyNDEyOGNmMDk3ODJkOGZkNzIxYjE3ODMwNjIzZDJhM2Y1NGQ5YTAxM2NlNjlmNjhhMDUwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQyNTVhNjhkMTQyNDEyOGNmMDk3ODJkOGZkNzIxYjE3ODMwNjIzZDJhM2Y1NGQ5YTAxM2NlNjlmNjhhMDUwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMxMDU1ZDJjOGU2NWQyNjg0NzFkZDJhMzY3YWNhY2VkNTE3ZmM2NzczZWQ1YWMzMjY4NmUxNTlmM2FmN2RkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdlNmE4NjllMGE1MWU4ODliZGU3NWVlYzBmMTE0MzY5NjkwMzEzMjJmMzY4MWZkNGRjYjc4OTFlMmI5OTk2ZiJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/text_app.py#L183-L185",
+          "version": "repo-lines-v1:sha256:e5e1b1bc83936fb1f1b1eef83fa84d55d9cdffe3e7d3467f2db11177ade1fee2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg0OGI5NTRiNzFhZmU4NDBjMmJmZDExMzlkMzBhNzAxNjM3MDc2ZTEwMmY3ZWQ3MDQzYzQ4YWE5Njk0Y2IwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc2ZDEwMzhhOTdjNzg2M2QzNWZjYWFlYmI4OGFmZmVlYmZhN2E2MjU2ZTAxZTUxZTBmZGFiNGEyNjg2MGY4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI0NjhhZDBhYmQ1ZGY4NjIwYmI5NGJkZmZlODVmNDIxMTBlY2RhOGFmNzY0YTRkNWMzYmEwNmJhYTVmNzczZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThkZGIzNmUyZWMyYmE4MWEzMDZiNGFkNTM4NWE3ZDU2ZDU2MTFiYjgxZjg2ODg0N2I3OGQ0ODY5YzE5NzRkYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

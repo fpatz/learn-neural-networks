@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b39220ff474ef2e760d97888341a1fdcdcc8f4d880fee3efe79c9abebb5e1882",
+  "claims": [
+    {
+      "id": "claim_490078c7c2494ad0a925402837cd4c38",
+      "statement": "The corpus source defaults to LNN_CORPUS_SOURCE or ~/Projects/corpus-harvester/corpus, and only *.txt files under its Zotero subdirectory are read, shuffled with a fixed seed.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L131-L136",
+          "version": "repo-lines-v1:sha256:a1dba54f4d259b46163fe69b656fa2f88b1777d30251841f5956ea6f95318742:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMGNkNDg1YTMxZWVjNjM5ZjVkMzM5MTEwMTRlMThmNjE5ZjEzMjBmODQ5ZDk0NTExNjZlZjBlZjVhNjEzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiNDRlYmYyNDM3OWJiZDAwYmUzOThkZWQ4NDM3YzhmOWExNWVhNjRjZjliY2FmMTcwOTQzMGEyOTZmMDg5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI0NzA1MGUxN2Y1YzdmOGFjYjFkNWEzYmU3YzQzMDZhMDBmYzA0N2U2ZGFiMmY1YzQ3YjVmNmVlNTAxY2IyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQ4OWNkMmRmNzc0MjM1ZjhkMWY5NDQ0ZjYwNmQyMzI4NWE5MTU0MjQ3NTZkNmE1MjZlNzE0YzRmZTNhMzM2MiJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L35-L37",
+          "version": "repo-lines-v1:sha256:36406448013afa58e46cdfe4aa49cbeff281ca6ea6a6afc0f22ce582c49e543e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2ZDU5MjFkZDYzZDVmODhmOGRhNDkxMGMxNGExMDNmYmYzZGI2ZjcxYjQ5NDcwMTJhNWRmZDVlYzZjNzU4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5N2ExZjNhZmM2ZGM5OWE4MzUyYmY1ODU5MjhjZjU4MWE2OWRiZjYyYjgyNWMxNzM0NzhhMjFiNjY3YzliMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjkwMmQyYjNlMjkxYzMwOTQwZTg1ZmVhZTZhNGUzMGUyYmRmZTY3ZjA0ODIwYjFmMzEzOTFlNWIzNjVmMzNlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEzYzhmN2ZjNDg3NTYxYWQ2ZDgxNTdkYzU4OWM0OTBmOTY3YmYyZWM1OTQ5OTJhMzM1YWQ4ZmQyOTU5ODU5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f050ebf4f7141ffadff1c3b175c3361",
+      "statement": "A file is treated as English when English stop words outnumber German ones by more than 3x and exceed 8% of the words in its first 100k characters.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L70-L74",
+          "version": "repo-lines-v1:sha256:3c9355b147226b8332f9c69a342cc680f9797cc818930d884a1672098d5ff82b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyZjJkMzNiMmQ2ZDFkNGM3MDU0ODZhNmUwY2VkNzM0ZGVjMmM2YWE0NjcyN2JhZmY0NzgxMDQ2YjQ1NTI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQzMGY3MzgzOTFmMzdjMWJjMWY2NDlmNDdiZThiYjgyYjgwYzk5ZDc4N2UwNDdkNzZmZDU5NTY3NWQyN2IzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWYxZDM2YzVjYzdhMDM1OGMzOTFjZjYxMmVkZDU1MWYxNjRiMWZiMzZhZGQyZDYyNWQ1NDI0NGNhN2E4MTBjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q0ZjYyOTQwMzI1ZjkzNTNlZjY5YWUzZjkwMjBlZDU1OWE2YTljOWY2NGMyMGQ1YjJlMWU1YmE2NGY5YzM2MyJ9"
+        },
+        {
+          "resource": "repo://tests/test_corpus.py#L33-L35",
+          "version": "repo-lines-v1:sha256:a40dc0da5f38503e56a553cb53b753201533d5657f410f27fbbf55cc72e0efca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc5YWI4MDkyMmQyNzlhN2FkZjY0ODE4NjJlM2I4ODY0NjQ1MzViZmM4ZmU3M2I5NzI4YjFjYTBkNThlNDc1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdjNmM1YWUyZmY2NjZhMjk4OWI5Zjk2YjQ1ZmRhNjJlNzgzYWY1NzU4MWE2OTkwMDdjYjIxZTg4ZjNiZDYyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTY2OWJmNzc3ZjY0ODEyODMzMzg1YmM1MDQyZGQ2YjE4ODkwMWRlNTQwZmFkNWZlYjVmNDRmZTBkNjFhMDEyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE2Njk3NDE1M2Y3Y2FkNTMzMTQwNTUyY2I3NjQ1Yjc1NGVmMjE0ZjQwZjFiODI4MDM0NzgzNDc1YTJiM2E1YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_920973d962dc4353b2a449805f6c1647",
+      "statement": "clean() removes a trailing reference list only when its heading lies in the last third of the text, drops short lines repeated at least 4 times as headers/footers, de-hyphenates across line breaks, reflows paragraphs and strips numeric citation markers.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L91-L115",
+          "version": "repo-lines-v1:sha256:6cfe02dcc2b15ed13b1718aa7ec9f40d4c6c5a7111a05f8f8e0ccefbc5419457:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTIyMmIzOWYwNGFiZWYyMjdmYzBiNzk5N2QxYjNmNjUxMDYyNjBiMTUxZjJkNzE4MDViZWI3YWYyNGRkYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZmQ3MzVhYTAyMzBlYjFmMWM0YjA5NWE1ZWY1NjY5YTU3YTVjMjllNDc4ZDA4NDQ3ZGY3MTRkYTFmNjc0YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZDU0MjVlZTgxMTE2M2Y1MGQ0NzI4MWYwZGE5ODg2NTY4NWUwNzUzMGY3MWMzYzZhZDdkMmI1YTBkMzYyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMWIzOGMwM2ViOWNkNGFjYzVhZWU1YmYwZGQwZTQzNTY1NzMyMTVhMDJkNTBiYWFkYjkwYjc3MzEwODNiNjYifQ"
+        },
+        {
+          "resource": "repo://tests/test_corpus.py#L14-L30",
+          "version": "repo-lines-v1:sha256:fb524bac79669851ebb5a6c21a2c619f0f34eb83da41575dfce8cd9f85b32335:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWRiNDI0NWUwY2ZmNTY2NzA0YzY2OWQyYzY1YWU2OTIyNDk1NzA5MDdmNzZiYWY2N2U2MmZmODA0NGVlZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NDNmMTU3ZTI0YjljODE0NGIzOWMwODk4MGViMzYwMGFkY2QzYTljYjlhZDkzNzIzZDYzZjM3ZmZlNDkzZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNTY0Mjc2M2EyYmViMTEyYTQ0NDZkNjc1OGIxM2Q2YTVjYTdkZTY2NDhmNmFiZmIxZDM0YmI5YjdkZWZlNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bcb9d2d7b274eeb9109f2f0d2f1ad28",
+      "statement": "good_paragraph rejects paragraphs shorter than 120 characters, with under 60% word-like tokens, over 15% single-character tokens, or under 8% English stop words.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L77-L88",
+          "version": "repo-lines-v1:sha256:bbd3ff93609097cc97bac98612680e2ec2d909fb4f76bee6cba3a5b7a5944ab9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MWUxMzVjZTgzYzRmMjM5OWZjNTUwYmJhZTM4ZTgwODc0ODQ2OTY2MDdhN2M2NmRmZjAzZWYwY2M1NDIzNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNWE4ZTkyNGJjNmRiYmFiNjA3YmMxZjIzNWIwNDFiZTE1YmMzYjNiYTA4YjczZjgyYjNhZDIzN2E5ZTZhZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNDJjY2U5OWRhMGNlOTQyZWJkYTNmNzc3NDBmN2YxNzI3MzZlNjkzYjE2MzM0MDgzMmJmZDc3ZWQzZjgzMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkZmE4ZGMyYzEwZDM3YjM5MmQ3MWNjYjJiNzk2NzBmMjMyY2I5Y2EwYzAwN2IxZGRlMzgxMjc0YzA2Y2ExNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4034019aa54642d6b5e3227069b86506",
+      "statement": "Duplicate files and duplicate paragraphs are removed via BLAKE2b hashes, and files with under 2000 characters of clean text are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L142-L170",
+          "version": "repo-lines-v1:sha256:d4482799e04724b846a9701a652fb59962414f79373a5794ec648b206f278605:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOWJjNzg0MWIyMTQxMmZiZjA0MDJjNzY1NmNkODg0N2RjYjExOThmZjc5N2FmNDY4ZTA3OTFiN2EzOTIzYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MWMzMGE3N2Q2NmZiZTMwNjMxZGU0YzJkYTQ0ODI4MWVmMjNhM2ZkZmVkY2Y1ZmZiZDE3ZmJkZmNjMTJiZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5Yjk0ZDM1ODJlNDkxNjJhNGNlY2I5YWQ2ZWNhNjQxN2Y5ZWQ2OGFkMzg3Y2NjZjg0ZDA0OGE5YzY3NDVmYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliZjBjMDY2NjYyMjA0N2RmMTBiZDhlNzhjZmUzOGMxOTViZmZiOGEzNTEyZDYwYjE5ODU2YjMwZTI5MjMzNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_791264a87106411395b25db1b6b03c71",
+      "statement": "Validation is held out by whole documents (at least 3), and held-out passages for the surprise heat map are taken only from validation documents.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L172-L175",
+          "version": "repo-lines-v1:sha256:b82972fe934ceaabc27e61c8c06f5748064a6287fca3af0c8cc8622aace29996:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEwYWI5YTY1MWE4MjhiMjExMmM4OTljOTgzOWM3MGQ3OWU3MGZmMDNlZDE5YWQ5ODI3NGM5NDJlYjVjNGU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQyOTIxZDFlN2FiMWI2MDUyZTY2MzY1ZWUwMGI1ZjJhMjAzNjZkOGRhOTRmYmUyNWZjNGVhMmRiZjY3MDk3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVkZDZhYjhmM2JjMTJjZmE3Mjc3ZjM4M2U4ZDUwNzEzN2I5NDAwYjAyYmMwYjViMzBmMzc2NDI2OWNmMDRhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwZjIxZWViNTJjN2RmNjE1YjNlYmQwZjMyNTVhODUyYTNhOGZhNmYxYzgzOTMxYjhhYWMzMDZhZDRiZjViZCJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L203-L211",
+          "version": "repo-lines-v1:sha256:8042ce21b3b9f694407036b66ec9ff6ff621204b85870208a26ddb831568df53:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NhZGExNzVkYzI2NGQyNzkyMmFmYjUwZGQ0M2EwY2UxN2ZiYmZkZTA2YzFlY2I0NDQ5ZTkwZWU4ODcxNzc5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQxYzMwYTc3ZDY2ZmJlMzA2MzFkZTRjMmRhNDQ4MjgxZWYyM2EzZmRmZWRjZjVmZmJkMTdmYmRmY2MxMmJlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDM3MTI1ZjU3NTcwZDc0NTEwMWQ1YmIzMmFkZjAzYjJkMTIyMmEyZDhlNWYyMjM3MDVjZmE0MjZjMDY2OTZlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI0YmRkNDY2NjY4MTA4OGYwZDU3YTNlZmIzNThmMzdmNzU4ZWU3MTgwZmRlMmYxMGNkMDgyOTc3YTMyNDljNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7d0caadd9414c4a97448e78bc962bd4",
+      "statement": "A byte-level BPE tokenizer with the special token <|doc|> is trained on up to half of the training texts. Each document is encoded with a leading <|doc|> id and written as uint16 arrays to train.bin and val.bin, alongside tokenizer.json and meta.json.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L177-L201",
+          "version": "repo-lines-v1:sha256:32ecf1858f07a73373350de5c785251e0aeacff221aa6865bc6198b0fe38d33b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OWU0NTQ4NDgyZjFhNjg1Y2I3Njg0OTFkZTQxODZmYTUzNTc3NTI2MmFkZGE2ZjA2ZjE3MzdhY2U0OTM4Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MWQ4MWM4NzE5MTNjMTc4MTk3MGU5OWY2NjhkMDQ5ZjRkYTQ0NmRjNDNkOGYxNGMyYWMwZjVlNGVlODliMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkY2MzOGQ2YTY5YzI3Yzg2MzhhMDFkN2ViYTJiOTlkNzMwODgyZGQzZjcxOWRlY2VjNmU4NDNmMzAwODllZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMTgwYzdjZmE3ZGIzY2I0NGFhODBlOTc0MGNkMzM1Y2VjYWQxNWZmYzhmZmIwZjZmOGFkMGE0NzU5OWY2MjQifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L213-L229",
+          "version": "repo-lines-v1:sha256:0bbfab802be6a9b5c5955e195a5a15f19fcd63c196da7c580278219f0dace407:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMmZhYjQ2ZTYxNmMwMGRkZjgwODMzOGEzYTQxODQ5YmE0ZGI3MTdkZDcyN2FjMjlkNWVkYWE1NDA3ZjdhZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzU2Y2MzMDM0MzBmYTI3NGI5YWY1YjM4MmExMDE2YjAyMWRiMzQ2Y2FjMDNkYzFkMmI0MmViMDY2ZjBhZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NjZjMzNlNjdhYjFjNDM1M2E2MTYxMTdjZDQ0NjkzODIyNWRlYTUwM2Y4YmViZjUxZWI2YTdkZDZjZDYyMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MTU3NzZhOTlmMTQxNTY1OWRlMjZlYjRkYjI2MTg2M2ZhMTIxOTY2NjBjOTU3ODUzYTYzMTMxOWJmZDliODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9045dc83a6a44eaa6cb6db86f2993b0",
+      "statement": "Progress is printed and, with --status, written as a JSON file whose stage moves through cleaning, tokenizer, encoding and done.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L232-L240",
+          "version": "repo-lines-v1:sha256:e06f8f25a2df9988d8c9aa123a95a0cef1a324be588b9a85368a1492a942e915:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ0MGFiZjRkMzc2ZWI0ZTNhZTFmM2JkNTdjYWFiOWExODU4YmUyMGM1N2U3NGY3ZjA0YTE4ZDU1MjhkZmYxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMzN2EwMjgwM2U3NDZhZTkwZjI2NzI1MjkzYWU3ZTFhNTg2Y2EyMzhmMGNhZmNmNjdhMWYyNjdiOWU1ODM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRiMTIyZWI0YjU5ODEyNjI1ZDg0NGY1ZjFlMzBmM2RiZGIyM2I2MDU2OTkyZmE0MzFkNDUzZTFkODQ4MDQ3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y4MDYwN2FlYTRlZmNlYzc0YzliYWU3ZWU3ZDRjNWM3YjY5MGUyYWIzMmE4NzU3NTFkMzM2NzEwMjkxNTI2NyJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/corpus/prepare.py#L56-L60",
+          "version": "repo-lines-v1:sha256:28b971b1b004b711c732f3b7656d431c33583848cf6b32ca82711c989db0d821:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEyZTNjZjAzMjRlNzliNzUwMWEyYjk5MjRlMzFjMTZmMTRjZGI1ZjBiMTIzNGY4NDcwMDZkZjBhMmVlOGY5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZmYjY2OTJiODNlMWJiNDNmNDg3ZDZjMjc1N2RiYmFiNDcwZDVmNmJiMjQ4M2M0YjgyZTJkYWZmMjA0ZjZkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkMTcxZGU3NTQzMWEwMjFhMGQ5NGZhNzZmYWJmMGQ3MTM5Yzg5OGMxYTBiNDRiNDNjYTYwOTAzZmExYjg0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWE5ZmIzOGRjMjkzMmY2MzczNjU4OTVjMGUxNzU0ZDVjYThjYjcwYTBjNTU3Mzk4YjZiZGM4MjY2Zjk1YmY3ZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ffd86bb513037ad69a447b3fdd4f0f97520b00fc7ac9e6b254761666b28523d7",
+  "claims": [
+    {
+      "id": "claim_15b1f14ef04f4925936735bd7dd4a0f4",
+      "statement": "Build validation requires a downloaded dataset (else 409) and enforces LIMITS: MLP resolution 3-12 with at most 5 hidden layers of up to 32 neurons; CNN resolution 16-32 with 1-3 conv layers of up to 16 filters, kernel 3 or 5, and a resolution divisible by 2^(conv layers).",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L129-L171",
+          "version": "repo-lines-v1:sha256:60d371f6d9ca261e1a39485d3f76b3c4d75eabe4e851ada64c9d6102db4f47d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NGNiMWEyOTVjOTJhMjk4N2JiYjUyMTJkZDQ1OTAyMGMyM2U1YTRiNDNmOGQ0MDgwNTkzMDdkMzQzZjU3ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZmFjODgzYzM4ZTk2NGNlOTc5MWRjODc1ODM4YmNkZDM4NjFiZjZlOWVhZjQwZDkzNmUxNTYxYmY5YjQ3NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOWM1YzRjYmJiNDdkZWRlZTZjOTQ0NWVhZmVhMDQyNDljMmVjMmIyMmY1MmRhODUwNzUyZWZkMzk3OTU0NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MGFmYmFhMGRkN2Q4NjlkMGMwODUwZTcyOTM1ODYwNjg1ZjBhZmJhNzEyOTViYWIyZTk5ZmYwZjJmMzMxNzIifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L22-L33",
+          "version": "repo-lines-v1:sha256:9d517f124e2856780a3fc817f7f6cd3d11654c7c5dff660a999a160b6d334670:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzM2U0OGM5MGY2YTM3N2RlM2U5NTBkOTlkOWIxNTIyZGM5YTUzYjdhMTJkMjE5ODEwZDg2ZjdhODc2MWQ3NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZWZiMDc4OTU1ODI2ZjFjNDRlNjI3NmY0ZjAwYWJkNTI1ZGE3NTMzMWRiZTUzNTI1YTRlM2JlOWFjZTg2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYWZjZGJlZTIyNWJlODI2ZTdmNzc0ZDQ5ZjAwMTIzYzk0NjAxM2FjMTkyMzliMDBiM2FmZTI5ODUzMmM3NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07668dae3ad945789883c5a7fb2b3163",
+      "statement": "Prepared data is reused unless the dataset or resolution changes, and live evaluation uses a fixed seed-0 subset of 2000 test images.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L161-L163",
+          "version": "repo-lines-v1:sha256:6f7ff5763b0cf9a79ca9bc54eed029e31dc4fb4786ebaa1e7629d366ae5ba17a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0MjJkNDkxODI3ODI0YzYwNjA2ZjNkNDhmZDhhZGMzZWFhODQwYzk1NGI2MGZjMGQ4OTFjZWNkNDU2YzI0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FmYTFiZWI4MDRkMzc4ZGQ1ZmU5Yzc2OTcyN2VmM2IyOTU0ODY3NjBiMzAzYzkxMWY2MzI4ZjdhMTlmYTU2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZkMzIzMmZkZGFjNDA4MTI0MWJiZDNiNTI4Zjg4Mjg2Y2Y4MmZmNGNlN2E5NDgxYWI5YTM4OTdiNjFiZThiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRiOWNhOTE0NDExYzhjNTlhMWZjZTVjZTBkY2U4YjAwZjE1Y2M4YzI4MDlhMWM5ODk1YjY1NDNmMDg0NDVlMiJ9"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L34-L34",
+          "version": "repo-lines-v1:sha256:48d3eeeea1b104edab959cfae1837fc4adf8dd73cfde83b87837d2665a6caa40:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhkM2VlZWVhMWIxMDRlZGFiOTU5Y2ZhZTE4MzdmYzRhZGY4ZGQ3M2NmZGU4M2I4NzgzN2QyNjY1YTZjYWE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhkM2VlZWVhMWIxMDRlZGFiOTU5Y2ZhZTE4MzdmYzRhZGY4ZGQ3M2NmZGU4M2I4NzgzN2QyNjY1YTZjYWE0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg3MjFmNmEzNjIwZDQwNmQwYTgyYWNmMDc2YTU2NzRmNzUwM2JiZWYzNjJiMTljZGJlYjkxZmQyZWJhNDZmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJkNDdkNjkyMTA5YWI3OTU2YThhY2Q3ZDBjZDU0ZWZmYmViMjdhYzJlMTA3MGVlNjIyOTIxOTQwMDgzM2ExMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a16b65211eb40329ec17d817aaadd95",
+      "statement": "Training batches walk a random permutation that is redrawn per epoch, and horizontal-flip augmentation applies only to the cats_dogs dataset.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L184-L207",
+          "version": "repo-lines-v1:sha256:d10fd0632817b3b51238c5b2296c821b36a54fcf808eb10370e1420d420ca5e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YTc0OWEzMTlhNzRlZGFmZmJhYWE0OGRlN2U2NjA0OTZlY2YyYTA0ZjQ1MTVlOTk1NjAyNGI5OGIwMjJlY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MjJhYTZkYzQ3ZDhkMmIzMGM1ODhlNDlhZjg3MTY0MWMwNDM2NDg2YzFlYjM4NTM4YmI1M2JkNzk5ZWNhM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NjZhNjIyNDgwOTMwNDFmMjVkYjEyMWM5ZTUwY2MzY2ZkYmJkN2Q3ZGU0YjhmZjhkZmVjNWVhYWI0NWFhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5OWI4OGM2NzIwMzVkM2M1ZTBmZTJjNDliNTYyYjIyOTg0YTM4NWMxMGJlODJhZDZiMjIxNDA4OWU2MTczZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f60a31223ac64e288b6171baaf5ae303",
+      "statement": "Loss and training accuracy are EMAs with factor 1-0.98^n, so smoothing is measured in samples. Test evaluation results are reused within max_age seconds, and continuous training uses max_age=1.0.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L221-L253",
+          "version": "repo-lines-v1:sha256:5ef18a872adc8622ccec2304fc643c206b477966b0e8cae05d70d388aaf1b0ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyOTA2MzZjNzI0N2ZlNjc4MjE4OTk5YzhjMDJlZjM0MWU3MWE3OWI1NGZmMDgwNjJiNzM0M2Q0MWIzZDIxMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODVjZjljMjljYjE5M2EwODU5ZjcxNThhNDk0ODIyNmRhZWZlMTc0ZjE5MjgzNWNjN2IyMGU5ZWEyNjQ5NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNDI1OWI5Mjg0NjljN2YzNjFkN2NiYjI0ZDQ3NjlkOThlMzM3MWZkM2ZhMzg3NjVmMDk0YzFjMTkwZGQ1NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2OTkyM2QyNWQ3YzUwM2NlZTY3MzUxNTMxM2Y1ZTgyMmI2NzM3ZDFmMGZmMzM4MWYyZTdmMjg0NzI2MzhmMzMifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L419-L424",
+          "version": "repo-lines-v1:sha256:9d0409a23b663dfecb23f7a4e809eb7ecef8bbfd6deb1f6012b861603957476c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwZWQzMzVlMDNjYzc1NThiYmI1OWNhYmJmODNkODcwZGM1MzdmZmYzZDQ3MDFmMzY4YWYyYTAwYTkyMjM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2YTQzZGY3ZmRlY2U4MTQxMGUwZDE5ZGJlMGU5NDQzNzAwZTlhZTgwZGY4Yzg5MDlkMzU1YzNkMDY3YWFjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU3MTg0Njk5YTlhNWUyYmVlMWZmMmU1MGI1ZTc3MmM2NjhhOWNlNmQwOWVhYWU3N2VhY2M4YTU5ZTRlMzhhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE5YzQ0MjUwODQ1YjViNDc5ZWZjY2UwYjJlN2Q1YTQ4ZTA3YTVmZjc4OGFjM2MzMDE3ZjYyZjYyMjExYTVjZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_001f8b31159e484981d7aa4ea6f159e1",
+      "statement": "Metric history is thinned beyond 3000 points by keeping the first point, every second older point and the last 500.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L255-L258",
+          "version": "repo-lines-v1:sha256:60890b8bbdf2b0b8a3673476ad405a0c0094025a6daad38aa235a0b4e790e7f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzEzNmYxMTM1MDdkYjNhY2EwNzMwYjk2Y2EwNzZmYmIxM2JjN2ZmMjY5NThhMzhjMmU0ZTc5OWI5NjM1NmRiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE4OThlY2ZjM2YyYjYxYjk3ODFkNDEyODM1N2RhOGE4NDA5N2QyODNmNjBiNjUyNjExMWNhYTMyMmQwZjYwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI2MzhlYTM0MmM1YTlhNmY4N2E3MzJhYWVhY2ExY2ZhNmU1MjkzYWYxNjljOGM1ZTc4NjdmZjU3Mjg3OGYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYzMGZmY2VkZTA5ZDI5NTkwYTNkMzhmODgwNTQ3YmRkNDMzYWNmMGI0MjdiMGZlMjQ2Yjk5Y2JhZjg2ZThmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_83ac100b08964da092825d2267f99220",
+      "statement": "/api/step performs one SGD update on a single training sample with momentum forced to 0, and returns the trace before, the gradients, and a trace after the update with the correct-class probability before and after.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L377-L403",
+          "version": "repo-lines-v1:sha256:9a915db08db586b2937d77af7cee9d13f7c3d5f383555bdf693f5d7e620f8cca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ODQ1NDk2Mjg5NTA5NjEwNTMyNTI5MmIzOTI2MWNkOTE5MTUzNjA3ZWRjNzY3ZmQ2YWFmZmIzZGRmYmIxZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjA3ODI4ZDQxZDU5YjhjM2Y0YmZmOWQ0ZWQyZDRkODYyMzRlOGZmOGE4M2U5OTQ4OGYyMjhjNWQzMzMzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYTdhNTg2M2FiZjAwNzBhOWY2MGYzNDBkYmVlMTZlN2IxNTEzODFhNjFhY2JiMmJhZDIxMDVkZGJmNTcxODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MTNiN2QyZTgwZDUwNjgwOTg2YzNmOWQ0Y2RmNTRkZmExYjVlOWM0ZTQyMzA0OGY0NThmZWZjZjU4YTE5ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_033da93841874d8baa3d884a166017e0",
+      "statement": "/api/train runs 1-2000 mini-batch steps with the configured batch size, learning rate and momentum, then returns state, last-batch gradients and one random showcase sample's trace.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L405-L428",
+          "version": "repo-lines-v1:sha256:962d4b2c84777c3862e2a197baf9f2b8eaf2cb601bae8d2e209df5df281232e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZDhhMTA5NTRkOGZkNTIwNTc4ZThjOWU2NzE5Zjk1ZjczZTRlNDg5OGEwYjk4NzhmZTM5ZmQzM2ZmZTAzODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjA3ODI4ZDQxZDU5YjhjM2Y0YmZmOWQ0ZWQyZDRkODYyMzRlOGZmOGE4M2U5OTQ4OGYyMjhjNWQzMzMzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyM2ZjMGY5YWEyZjMxYjc3YTAyNThmMGQ1ODFmY2ZkYmRkMzliNzQyYzNhZjEyZGQyZGU2YjdjODUzNDNjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOWU1MzY0OTU3ODQyOTdmOWZlMDVlMTU0MGJlNWJhODZlZTNkODI3NjI4Y2NjZTAxM2I5YmQ3OWNlNGVhZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4d9214981a74b0d861b85b22b3c76a9",
+      "statement": "/api/predict accepts a raw_size x raw_size grey image, clips it to 0-255 and preprocesses it like the dataset before a forward pass.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L430-L441",
+          "version": "repo-lines-v1:sha256:72e41981b7dc25c69b167a0e766afcf942baeb6fdd432293398b6a52eb1c45d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmI0MDE0ZWQwOGI2NDIxYjE4MzJhNjZjYmU1NzM5ZTEzODdjMzIxYTJjOGI1YzE0YjBmNWQ0ZWQ4Nzg1MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMWEwOWVlNTYxYTQ1MDMwNzhjMmMxODRlMDE0MzNkOWY3N2NhMTE1ZWU2MWI0MTEyODU1NmEwODRmOGFhZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyM2ZjMGY5YWEyZjMxYjc3YTAyNThmMGQ1ODFmY2ZkYmRkMzliNzQyYzNhZjEyZGQyZGU2YjdjODUzNDNjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZmIyOWM0MDI1NjM3OTcwNDY4YmZiZTEwODJjZjY2ZGVmMzM4ZDRlNDVmMzUzZmFiYmI5ZmViN2Q4Y2YwY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb415a1c26c74abbaf538446940492c2",
+      "statement": "For CNNs, the serialised dense chain has one node per final feature map: the first dense weight matrix and gradient are summed over map positions, and node values are mean map activations.",
+      "evidence": [
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L43-L64",
+          "version": "repo-lines-v1:sha256:bec117b925e02199190afe6c307bed517d7da17be242f03f70a63bf3b8cdacb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYmRmNTI3NGE5ZDhjNjRlOGNlMzIzNWQwZjUyZjAzYzU5NDA5ZWFhZDUyN2Y1OGM3MDRkMGZiZTUzOTIyZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjNzg1Zjg3NDlkYzExZjQ2MTkyNTBhMzNkNmQ2MzRiYjk5MGUxMzczMzliOGQ4OGEzYjUxNDZiYjNkOGMwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMDBmOTg5ZjhiMDQ2NTRkZTFkOWJhOThmMDNlMjhlNzY2ZmZjZGIzMTdkZjI1YWQyMzIzMDBlZDg4ODFmNmQifQ"
+        },
+        {
+          "resource": "repo://src/learn_neural_networks/app.py#L67-L98",
+          "version": "repo-lines-v1:sha256:05835961c343e845d6d093c493d3aaeb0131a9f6e56d5a592a41716981cced6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYWVjM2Q2Yzc1YzgwZWI1YjZmNTA4OTNjNDdhNjJmNmRlNzA3Y2VhZjkyYWVmNDAzMDM1ZWI3ZGQyMzI3YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YTYxYTMzNGJjNGFjZjRjMDRkMWViOTExMTRkMTQ5YWJkYjBiMTJiNTIyNmNmNzE0YTJjODBhNmE4Mzc0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZGFkYzYxZmI3MjFhY2VhMjk5ZGY0ZTcwZDdkYjgyYTg4YzI3Y2YxNjhhNmU4YjAxZmU4ZTNlYWE5ODM2NDgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T21:01:07.034Z"
+  }
+}
