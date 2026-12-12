@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Network Playground – transformer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🧠 Neural Network Playground</h1>
+  <nav class="tabs"><a href="/">🖼 Images</a><a href="/text" class="on">✍️ Names (tiny GPT)</a><a href="/corpus">📚 Your library (MLX)</a></nav>
+  <span class="subtitle">a tiny GPT learns to invent names, one character at a time</span>
+</header>
+
+<main>
+  <!-- ================================================================ left -->
+  <aside id="left">
+    <section>
+      <h2>1 · Data</h2>
+      <p class="hint">32,033 first names (US birth records). Alphabet: a–z plus "·" for start/end = 27 characters.
+        90% are used for training, 10% to measure the validation loss.</p>
+    </section>
+
+    <section>
+      <h2>2 · Architecture</h2>
+      <label>Width d (numbers per character vector)
+        <select id="width"><option>16</option><option selected>32</option><option>48</option><option>64</option></select>
+      </label>
+      <label>Attention heads
+        <select id="heads"><option>1</option><option>2</option><option selected>4</option></select>
+      </label>
+      <label>Layers
+        <select id="layers"><option>1</option><option selected>2</option><option>3</option></select>
+      </label>
+      <p class="hint">Context: 16 characters · MLP width 4·d · <span id="arch-hint"></span></p>
+      <button id="build-btn" class="primary wide">Build new network (random weights)</button>
+    </section>
+
+    <section>
+      <h2>3 · Learning</h2>
+      <label>Learning rate (Adam) <b id="lr-label"></b>
+        <input id="lr" type="range" min="-4" max="-1" step="0.05" value="-2.5">
+      </label>
+      <label>Batch size (continuous training)
+        <select id="batch"><option>1</option><option>8</option><option selected>32</option><option>128</option></select>
+      </label>
+    </section>
+
+    <section class="legend">
+      <h2>Legend</h2>
+      <div><span class="sw" style="background:var(--pos)"></span> positive value / weight</div>
+      <div><span class="sw" style="background:var(--neg)"></span> negative value / weight</div>
+      <div><span class="sw" style="background:var(--up)"></span> gradient: should go up</div>
+      <div><span class="sw" style="background:var(--down)"></span> gradient: should go down</div>
+      <div><span class="sw" style="background:linear-gradient(90deg,#ff9f1c 25%,#4cc9f0 25% 50%,#c77dff 50% 75%,#3ddc97 75%)"></span> attention, one colour per head</div>
+      <p class="hint">Each block = one position's vector in the residual stream (d cells). Hover a column for details.
+        Keys: <b>s</b> step, <b>t</b> train, <b>g</b> generate, <b>space</b> next phase.</p>
+    </section>
+  </aside>
+
+  <!-- ================================================================ center -->
+  <section id="center">
+    <div class="toolbar">
+      <button id="anim-step" class="primary">▶ Animate one training step</button>
+      <label class="check"><input id="pause-phases" type="checkbox"> pause after each phase</label>
+      <button id="next-phase" class="hidden">Next phase ⏵</button>
+      <label class="inline">speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+      <span class="sep"></span>
+      <button id="train-toggle">⏵ Train continuously</button>
+      <label class="inline">batches / frame <input id="steps-per-frame" type="range" min="1" max="60" value="15"><b id="spf-label">15</b></label>
+      <label class="check"><input id="show-grads" type="checkbox"> show gradients</label>
+    </div>
+    <div class="toolbar">
+      <button id="generate" class="primary">✨ Generate a name</button>
+      <label class="inline">starting with <input id="prefix" type="text" maxlength="10" placeholder="(optional)" size="9"></label>
+      <label class="inline">temperature <input id="temperature" type="range" min="0.1" max="2" step="0.05" value="0.8"><b id="temp-label"></b></label>
+      <span class="sep"></span>
+      <form id="inspect-form" class="inline-form">
+        <input id="inspect-word" type="text" maxlength="15" placeholder="your name" size="10">
+        <button type="submit" title="How surprised is the model by this name?">🔍 Inspect</button>
+      </form>
+      <button id="random-val" title="A random name the model has never trained on">random unseen name</button>
+    </div>
+
+    <div id="canvas-wrap">
+      <canvas id="net"></canvas>
+      <div id="overlay" class="hidden"></div>
+    </div>
+
+    <div class="phases">
+      <span data-phase="input">① Input</span>
+      <span data-phase="forward">② Forward pass</span>
+      <span data-phase="loss">③ Loss</span>
+      <span data-phase="backward">④ Backpropagation</span>
+      <span data-phase="update">⑤ Weight update</span>
+    </div>
+    <div id="explain"></div>
+  </section>
+
+  <!-- ================================================================ right -->
+  <aside id="right">
+    <section>
+      <h2>Progress</h2>
+      <div class="stats">
+        <div><span>steps</span><b id="st-step">0</b></div>
+        <div><span>epoch</span><b id="st-epoch">0</b></div>
+        <div><span>names seen</span><b id="st-samples">0</b></div>
+        <div><span>train loss</span><b id="st-loss">–</b></div>
+        <div><span>val loss</span><b id="st-val">–</b></div>
+        <div><span>parameters</span><b id="st-params">–</b></div>
+      </div>
+      <canvas id="chart"></canvas>
+      <p class="hint"><span style="color:var(--loss)">━ train loss</span> &nbsp; <span style="color:var(--acc)">━ validation loss</span> (nats per character, lower is better)</p>
+    </section>
+
+    <section>
+      <h2>Names it invents right now</h2>
+      <div id="samples"></div>
+      <p class="hint" id="samples-hint"></p>
+      <button id="more-samples" class="small">↻ more</button>
+    </section>
+
+    <section>
+      <h2>Attention maps</h2>
+      <p class="hint">Row = position that is predicting, column = earlier position it looks at.</p>
+      <canvas id="attmaps"></canvas>
+    </section>
+
+    <section>
+      <h2>Character embeddings (2-D projection)</h2>
+      <p class="hint">Rows of E projected onto their two main directions (PCA). <span style="color:#ff9f1c">vowels</span>, <span style="color:#8fd3f4">consonants</span>, <span style="color:#c77dff">· start/end</span>.</p>
+      <canvas id="embmap"></canvas>
+    </section>
+
+    <section>
+      <h2>Weights</h2>
+      <canvas id="weights"></canvas>
+    </section>
+  </aside>
+</main>
+
+<div id="tooltip" class="hidden"></div>
+<script type="module" src="/static/js/text/main.js"></script>
+</body>
+</html>

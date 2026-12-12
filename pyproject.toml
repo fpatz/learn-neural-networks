@@ -1,0 +1,26 @@
+[project]
+name = "learn-neural-networks"
+version = "0.1.0"
+description = "Web playground that visualises forward pass, backpropagation and weight updates of small neural networks"
+authors = [
+    { name = "Frank Patz-Brockmann", email = "frank.patz-brockmann@contact-software.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "flask>=3.1.3",
+    "mlx>=0.32.5 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "numpy>=2.5.5",
+    "tokenizers>=0.23.3",
+]
+
+[project.scripts]
+learn-neural-networks = "learn_neural_networks:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Network Playground – your text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🧠 Neural Network Playground</h1>
+  <nav class="tabs"><a href="/">🖼 Images</a><a href="/text">✍️ Names (tiny GPT)</a><a href="/corpus" class="on">📚 Your library (MLX)</a></nav>
+  <span class="subtitle">a small GPT trained in minutes on the papers and books of your Zotero library</span>
+</header>
+
+<main>
+  <!-- ================================================================ left -->
+  <aside id="left">
+    <section>
+      <h2>1 · Data</h2>
+      <div id="data-info" class="hint">checking…</div>
+      <div id="prepare-box" class="hidden">
+        <button id="prepare-btn" class="primary wide">Prepare corpus</button>
+        <div class="progress"><div id="prepare-bar"></div></div>
+        <div id="prepare-msg" class="hint"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Train</h2>
+      <label>Model size
+        <select id="size">
+          <option value="tiny" selected>tiny – 3.4M params, ≈ 120k tokens/s</option>
+          <option value="small">small – 6.9M params, ≈ 65k tokens/s</option>
+          <option value="medium">medium – 14M params, ≈ 38k tokens/s</option>
+        </select>
+      </label>
+      <p class="hint">Measured on this Mac with a 5-minute budget: tiny reaches loss 3.8, small 4.0, medium 4.6 –
+        in a short run, seeing more text beats having more parameters. Bigger models pay off with longer budgets.</p>
+      <label>Time budget <b id="minutes-label"></b>
+        <input id="minutes" type="range" min="1" max="15" step="1" value="5">
+      </label>
+      <div class="row">
+        <button id="start-btn" class="primary">⏵ Start training</button>
+        <button id="stop-btn" class="hidden">⏹ Stop</button>
+      </div>
+      <div class="progress"><div id="train-bar"></div></div>
+      <div id="train-info" class="hint"></div>
+      <label>Show run
+        <select id="run-select"></select>
+      </label>
+    </section>
+
+    <section class="legend">
+      <h2>Colours</h2>
+      <div class="scale"><span>expected</span><span class="grad"></span><span>surprising</span></div>
+      <p class="hint">Every token is coloured by how surprised the model is: <code>−ln p</code> of that token.
+        Unseen text: how hard it was to predict. Generated text: how bold the sampled choice was.
+        Click a generated token to see what else the model considered.</p>
+    </section>
+  </aside>
+
+  <!-- ================================================================ center -->
+  <section id="center" class="corpus-center">
+    <div class="card">
+      <h2>Generate</h2>
+      <div class="row wrap" id="prompt-presets"></div>
+      <textarea id="prompt" rows="2" placeholder="Type a beginning, e.g. “The main advantage of this approach is”"></textarea>
+      <div class="toolbar">
+        <button id="gen-btn" class="primary">✨ Generate</button>
+        <button id="step-btn" title="Add one token and show the model's options">+1 token</button>
+        <button id="undo-btn" title="Undo the last branch" disabled>↶ undo branch</button>
+        <label class="inline">tokens <input id="ntok" type="range" min="10" max="200" value="60"><b id="ntok-label"></b></label>
+        <label class="inline">temperature <input id="temp" type="range" min="0.1" max="1.5" step="0.05" value="0.8"><b id="temp-label"></b></label>
+        <label class="check"><input id="boundaries" type="checkbox" checked> token boundaries</label>
+      </div>
+      <div id="gen-out" class="tokens"><span class="hint">Train a model, then generate.</span></div>
+      <div id="alts" class="hidden"></div>
+      <div id="gen-info" class="hint"></div>
+    </div>
+
+    <div class="card">
+      <h2>How surprised is the model? <span class="seg">
+        <button id="mode-passage" class="on">unseen paper excerpts</button><button id="mode-own">your own text</button></span></h2>
+      <div id="passage-controls">
+        <div class="row wrap"><span class="hint">excerpt:</span><span id="passage-btns"></span>
+          <span class="sep"></span>
+          <button id="play-btn" title="Replay the training">▶ replay training</button>
+        </div>
+        <label>Checkpoint <b id="ckpt-label"></b>
+          <input id="ckpt" type="range" min="0" max="0" value="0">
+        </label>
+      </div>
+      <div id="own-controls" class="hidden">
+        <textarea id="own-text" rows="3" placeholder="Paste any text – the latest model scores every token"></textarea>
+        <button id="score-btn">Score with the latest model</button>
+      </div>
+      <div id="heat" class="tokens"></div>
+      <div id="heat-info" class="hint"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ right -->
+  <aside id="right">
+    <section>
+      <h2>Progress</h2>
+      <div class="stats">
+        <div><span>parameters</span><b id="st-params">–</b></div>
+        <div><span>tokens seen</span><b id="st-tokens">–</b></div>
+        <div><span>val loss</span><b id="st-val">–</b></div>
+      </div>
+      <canvas id="chart"></canvas>
+      <p class="hint"><span style="color:var(--loss)">━ train loss</span> &nbsp; <span style="color:var(--acc)">● validation loss</span> (nats per token; random guessing = ln 8192 = 9.0)</p>
+    </section>
+
+    <section>
+      <h2>Training timeline</h2>
+      <select id="tl-prompt"></select>
+      <p class="hint">The same prompt and the same random seed at every checkpoint – only the model changes.</p>
+      <div id="timeline"></div>
+    </section>
+
+    <section>
+      <h2>Tokenizer</h2>
+      <input id="tok-input" type="text" value="The scheduler assigns each thread a time slice." style="width:100%">
+      <div id="tok-out" class="tokens small"></div>
+      <p class="hint" id="tok-info"></p>
+    </section>
+  </aside>
+</main>
+
+<div id="tooltip" class="hidden"></div>
+<script type="module" src="/static/js/corpus/main.js"></script>
+</body>
+</html>

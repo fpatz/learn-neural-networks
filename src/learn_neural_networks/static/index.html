@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Network Playground – watch backpropagation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🧠 Neural Network Playground</h1>
+  <nav class="tabs"><a href="/" class="on">🖼 Images</a><a href="/text">✍️ Names (tiny GPT)</a><a href="/corpus">📚 Your library (MLX)</a></nav>
+  <span class="subtitle">pixels in → layers of neurons → a class out · watch every forward pass, error signal and weight update</span>
+</header>
+
+<main>
+  <!-- ================================================================ left -->
+  <aside id="left">
+    <section>
+      <h2>1 · Data</h2>
+      <label>Dataset
+        <select id="dataset"></select>
+      </label>
+      <p id="dataset-desc" class="hint"></p>
+      <div id="download-box" class="hidden">
+        <button id="download-btn" class="primary">Download</button>
+        <div class="progress"><div id="download-bar"></div></div>
+        <div id="download-msg" class="hint"></div>
+      </div>
+      <label>Input resolution <b id="res-label"></b>
+        <input id="resolution" type="range" min="3" max="12" value="6">
+      </label>
+      <p class="hint" id="res-hint"></p>
+    </section>
+
+    <section>
+      <h2>2 · Architecture</h2>
+      <label>Network type
+        <select id="model">
+          <option value="mlp">Fully connected (MLP)</option>
+          <option value="cnn">Convolutional (CNN)</option>
+        </select>
+      </label>
+      <p class="hint" id="model-hint"></p>
+
+      <div id="cnn-block" class="hidden">
+        <div class="presets">
+          <button data-cnn-preset="8">8</button>
+          <button data-cnn-preset="8,16">8·16</button>
+          <button data-cnn-preset="8,16,16">8·16·16</button>
+        </div>
+        <div id="conv-layers"></div>
+        <button id="add-conv" class="small">＋ add conv layer</button>
+        <label>Kernel size
+          <select id="kernel"><option value="3" selected>3×3</option><option value="5">5×5</option></select>
+        </label>
+        <div class="subhead">Dense layers after the convolutions</div>
+      </div>
+
+      <div class="presets" id="mlp-presets">
+        <button data-preset="">none</button>
+        <button data-preset="12">12</button>
+        <button data-preset="16,12">16·12</button>
+        <button data-preset="24,16,12">24·16·12</button>
+      </div>
+      <div id="layers"></div>
+      <button id="add-layer" class="small">＋ add hidden layer</button>
+      <label id="activation-label">Activation function
+        <select id="activation"></select>
+      </label>
+      <button id="build-btn" class="primary wide">Build new network (random weights)</button>
+    </section>
+
+    <section>
+      <h2>3 · Learning</h2>
+      <label>Learning rate η <b id="lr-label"></b>
+        <input id="lr" type="range" min="-3" max="0.5" step="0.05" value="-0.3">
+      </label>
+      <label>Batch size (continuous training)
+        <select id="batch">
+          <option>1</option><option>4</option><option selected>16</option><option>32</option><option>64</option><option>256</option>
+        </select>
+      </label>
+      <label>Momentum
+        <select id="momentum">
+          <option value="0" selected>0 (plain SGD)</option><option value="0.5">0.5</option><option value="0.9">0.9</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="legend">
+      <h2>Legend</h2>
+      <div><span class="sw" style="background:var(--pos)"></span> positive weight</div>
+      <div><span class="sw" style="background:var(--neg)"></span> negative weight</div>
+      <div><span class="sw dot" style="background:var(--act)"></span> neuron activation (brightness)</div>
+      <div><span class="sw ring" style="border-color:var(--up)"></span> δ &lt; 0 · output should go <b>up</b></div>
+      <div><span class="sw ring" style="border-color:var(--down)"></span> δ &gt; 0 · output should go <b>down</b></div>
+      <div><span class="sw" style="background:var(--up)"></span> weight will increase (−∂L/∂w &gt; 0)</div>
+      <div><span class="sw" style="background:var(--down)"></span> weight will decrease</div>
+      <div class="cnn-only hidden"><span class="sw" style="background:linear-gradient(90deg,#000,#ff9f1c,#ffe08a,#fff)"></span> feature map: filter response</div>
+      <div class="cnn-only hidden"><span class="sw" style="background:linear-gradient(90deg,var(--up),#000,var(--down))"></span> error map: should go up / down</div>
+      <p class="hint">Line thickness = magnitude. Hover a neuron to inspect it.</p>
+    </section>
+  </aside>
+
+  <!-- ================================================================ center -->
+  <section id="center">
+    <div class="toolbar">
+      <button id="anim-step" class="primary" title="Train on ONE image and animate every stage">▶ Animate one training step</button>
+      <label class="check"><input id="pause-phases" type="checkbox"> pause after each phase</label>
+      <button id="next-phase" class="hidden">Next phase ⏵</button>
+      <label class="inline">speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+      <span class="sep"></span>
+      <button id="train-toggle" title="Train on many mini-batches as fast as possible">⏵ Train continuously</button>
+      <label class="inline">batches / frame <input id="steps-per-frame" type="range" min="1" max="100" value="5"><b id="spf-label">5</b></label>
+      <span class="sep"></span>
+      <button id="show-sample" title="Run a random test image through the network (no learning)">🔍 Test image</button>
+      <label class="inline">edges
+        <select id="edge-mode"><option value="weights">weights</option><option value="grads">last gradient</option></select>
+      </label>
+    </div>
+
+    <div id="canvas-wrap">
+      <canvas id="net"></canvas>
+      <div id="overlay" class="hidden"></div>
+    </div>
+
+    <div class="phases">
+      <span data-phase="input">① Input</span>
+      <span data-phase="forward">② Forward pass</span>
+      <span data-phase="loss">③ Loss</span>
+      <span data-phase="backward">④ Backpropagation</span>
+      <span data-phase="update">⑤ Weight update</span>
+    </div>
+    <div id="explain"></div>
+  </section>
+
+  <!-- ================================================================ right -->
+  <aside id="right">
+    <section>
+      <h2>Progress</h2>
+      <div class="stats">
+        <div><span>steps</span><b id="st-step">0</b></div>
+        <div><span>epoch</span><b id="st-epoch">0</b></div>
+        <div><span>images seen</span><b id="st-samples">0</b></div>
+        <div><span>loss (avg)</span><b id="st-loss">–</b></div>
+        <div><span>train acc</span><b id="st-train">–</b></div>
+        <div><span>test acc</span><b id="st-test">–</b></div>
+      </div>
+      <canvas id="chart" height="150"></canvas>
+      <p class="hint"><span style="color:var(--loss)">━ loss</span> &nbsp; <span style="color:var(--acc)">━ test accuracy</span> &nbsp; (x: images seen)</p>
+    </section>
+
+    <section>
+      <h2 id="fields-title">What the first hidden layer "looks for"</h2>
+      <p class="hint" id="fields-hint">Incoming weights of each neuron in hidden layer 1, drawn as an image (orange = wants brightness here, blue = wants darkness).</p>
+      <div id="fields"></div>
+    </section>
+
+    <section>
+      <h2>Confusion matrix (test set)</h2>
+      <div id="confusion"></div>
+    </section>
+
+    <section>
+      <h2>Try it yourself</h2>
+      <div id="try-draw">
+        <canvas id="pad" width="196" height="196"></canvas>
+        <div class="row">
+          <button id="pad-clear" class="small">clear</button>
+          <span class="hint">draw a digit – it is classified when you release the mouse</span>
+        </div>
+      </div>
+      <div id="try-upload" class="hidden">
+        <input id="upload" type="file" accept="image/*">
+        <canvas id="upload-preview" width="96" height="96"></canvas>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<div id="tooltip" class="hidden"></div>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
