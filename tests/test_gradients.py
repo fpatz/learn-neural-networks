@@ -60,3 +60,43 @@ def test_transformer_gradients(d, heads, layers):
     assert tr.grads is not None
     keys = list(net.p)
     assert _check(net, [net.p[k] for k in keys], [tr.grads[k] for k in keys], idx, tgt, rng, n_probe=4) < 1e-5
+
+
+@pytest.mark.parametrize("cell", ["rnn", "lstm"])
+def test_drawing_rnn_gradients(cell):
+    from learn_neural_networks.rnn import DrawingRNN
+
+    rng = np.random.default_rng(5)
+    net = DrawingRNN(cell=cell, hidden=6, mixtures=3, seed=6, lift_weight=3.0)
+    for k in net.p:  # larger output weights so rho / sigma are far from their initial values
+        net.p[k] = net.p[k] + rng.normal(0, 0.3, net.p[k].shape)
+    x = rng.normal(0, 1, (3, 7, 5))
+    y = np.concatenate([rng.normal(0, 1.5, (3, 7, 2)), rng.integers(0, 2, (3, 7, 1))], axis=-1)
+    mask = np.ones((3, 7))
+    mask[1, 5:] = 0  # padding must be ignored
+
+    class Wrapped:  # _check calls net.backward(x, y)
+        def backward(self, xx, yy):
+            return net.backward(xx, yy, mask)
+
+    tr = net.backward(x, y, mask)
+    assert tr.grads is not None
+    keys = list(net.p)
+    assert _check(Wrapped(), [net.p[k] for k in keys], [tr.grads[k] for k in keys], x, y, rng, n_probe=6) < 1e-5
+
+
+def test_memory_reach_matches_single_step_loss():
+    from learn_neural_networks.rnn import DrawingRNN
+
+    rng = np.random.default_rng(7)
+    net = DrawingRNN(cell="lstm", hidden=5, mixtures=2, seed=8)
+    x = rng.normal(0, 1, (1, 6, 5))
+    y = np.concatenate([rng.normal(0, 1, (1, 6, 2)), rng.integers(0, 2, (1, 6, 1))], axis=-1)
+    tr = net.forward(x)
+    reach = net.memory_reach(tr, y, 4)
+    mask = np.zeros((1, 6))
+    mask[0, 4] = 1
+    full = net.backward(x, y, mask)
+    assert full.g_h is not None
+    np.testing.assert_allclose(reach, np.linalg.norm(full.g_h[0, :5], axis=-1), rtol=1e-10)
+    assert reach.shape == (5,)

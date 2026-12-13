@@ -14,6 +14,7 @@ from . import datasets
 from .app_util import ApiError, as_float, as_int, as_int_list, nr, r
 from .cnn import CNN, CnnTrace
 from .corpus_app import create_blueprint as corpus_blueprint
+from .drawing_app import create_blueprint as drawing_blueprint
 from .network import ACTIVATIONS, MLP, Trace
 from .text_app import create_blueprint
 
@@ -306,6 +307,11 @@ def create_app() -> Flask:
 
     app.register_blueprint(create_blueprint())
     app.register_blueprint(corpus_blueprint())
+    app.register_blueprint(drawing_blueprint())
+
+    @app.get("/drawing")
+    def drawing_page():
+        return send_from_directory(STATIC_DIR, "drawing.html")
 
     @app.get("/corpus")
     def corpus_page():

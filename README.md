@@ -42,6 +42,28 @@ statistics.
 - Side panels: loss vs. baselines, live samples, attention maps, a 2-D map of the
   character embeddings (vowels drift together), and all weight matrices.
 
+### Drawing memory: a recurrent network learns a hand (`/drawing`)
+
+An explainer for Sougwen Chung's *Drawing Operations Unit: Generation 2 – MEMORY* (2017),
+whose robotic arm drew with a recurrent network trained on two decades of her drawings.
+A small RNN or LSTM (`rnn.py`, NumPy with hand-written backpropagation through time) reads
+drawings as sequences of pen steps `(dx, dy, pen lifted?)` and predicts each next step as a
+"cloud" (mixture density output, as in Graves 2013 / sketch-rnn). It trains in under a
+minute on small computer-generated archives (loops, hatching, spirals, waves) – or on
+drawings you add yourself.
+
+- **📖 The story behind this page**: the work, why a *recurrent* network, how it learns
+  and draws, things to try, sources, and what is (not) known about the original.
+- **Animate one training step**: pen steps → reading through time (memory, gates, the
+  prediction cloud) → surprise per step → backpropagation through time (with the
+  vanishing-gradient "reach" curve) → Adam update.
+- **Let it draw** (temperature) and **duet**: draw a stroke, the network reads it and
+  answers with a stroke of its own.
+- The **memory tape** shows the hidden state at every step; hover to travel in time,
+  click a neuron to colour the drawing by it. Click an archive thumbnail to see how
+  surprised the network is by a drawing (another "hand" turns red).
+- Compare *simple RNN* vs *LSTM* on the spirals archive (long-range memory).
+
 ### Your library: a small GPT on your own documents (`/corpus`, Apple silicon)
 
 Trains a real (if small) GPT with a learned BPE tokenizer on the English papers and books
@@ -101,7 +123,7 @@ Data is cached in `./data` (override with `LNN_DATA_DIR`).
   and why cats vs dogs is so much harder than digits.
 
 Keyboard: `s` = animated step, `t` = start/stop training, `space` = next phase,
-`g` = generate (text mode). Reloading or switching tabs keeps the current networks.
+`g` = generate (text mode), `d` = let it draw (drawing mode). Reloading or switching tabs keeps the current networks.
 
 ## Layout
 
@@ -111,6 +133,9 @@ src/learn_neural_networks/
   cnn.py       NumPy CNN: conv (im2col via sliding windows), ReLU, max-pool, dense head
   transformer.py  NumPy character-level GPT: attention, LayerNorm, MLP, Adam, sampling
   text_app.py  JSON API of the text mode (/api/text/…)
+  rnn.py       NumPy RNN/LSTM with mixture density output, BPTT, Adam, drawing/sampling
+  drawings.py  synthetic drawing archives, "My drawings", strokes → pen-step sequences
+  drawing_app.py  JSON API of the drawing mode (/api/drawing/…)
   corpus/      prepare.py (cleaning + tokenizer), model.py (MLX GPT), train.py (timed run)
   corpus_app.py  JSON API of the library mode (/api/corpus/…), launches training processes
   datasets.py  download, cache, crop & area-resample to res×res
@@ -118,5 +143,6 @@ src/learn_neural_networks/
   static/      index.html, style.css,
                js/{main,netview,animator,cnnview,cnnanimator,panels,common}.js
                text.html, js/text/{main,view,animator,panels}.js
+               drawing.html, js/drawing/{main,view,animator}.js
                corpus.html, js/corpus/main.js
 ```

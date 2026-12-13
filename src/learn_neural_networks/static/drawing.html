@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Network Playground – drawing memory (RNN)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🧠 Neural Network Playground</h1>
+  <nav class="tabs"><a href="/">🖼 Images</a><a href="/text">✍️ Names (tiny GPT)</a><a href="/drawing" class="on">✏️ Drawing memory (RNN)</a><a href="/corpus">📚 Your library (MLX)</a></nav>
+  <span class="subtitle">a recurrent network learns the gestures of an archive of drawings – after Sougwen Chung's D.O.U.G._2 “MEMORY” (2017)</span>
+  <button id="story-btn" class="primary small" style="margin-left:auto">📖 The story behind this page</button>
+</header>
+
+<main>
+  <!-- ================================================================ left -->
+  <aside id="left">
+    <section>
+      <h2>1 · The archive</h2>
+      <p class="hint">Chung trained D.O.U.G._2 on two decades of her own drawings. Here you pick one or more
+        small archives, each drawn by a different (computer-generated) “hand” – or draw your own.</p>
+      <div id="archives"></div>
+      <p class="hint">Click a small drawing to see how surprised the network is by it.</p>
+    </section>
+
+    <section>
+      <h2>2 · Architecture</h2>
+      <label>Kind of memory cell
+        <select id="cell"><option value="lstm" selected>LSTM (long short-term memory)</option><option value="rnn">simple RNN</option></select>
+      </label>
+      <label>Memory size (numbers in h)
+        <select id="hidden"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>96</option><option>128</option></select>
+      </label>
+      <label>Bumps in the guess cloud (mixture components)
+        <select id="mixtures"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>8</option></select>
+      </label>
+      <p class="hint" id="arch-hint"></p>
+      <button id="build-btn" class="primary wide">Build new network (random weights)</button>
+    </section>
+
+    <section>
+      <h2>3 · Learning</h2>
+      <label>Learning rate (Adam) <b id="lr-label"></b>
+        <input id="lr" type="range" min="-4" max="-1.5" step="0.05" value="-2.5">
+      </label>
+      <label>Stretches per batch
+        <select id="batch"><option>1</option><option>4</option><option selected>16</option><option>32</option></select>
+      </label>
+      <label>Length of a stretch (pen steps the error flows back through)
+        <select id="window"><option>16</option><option>32</option><option selected>64</option><option>128</option></select>
+      </label>
+    </section>
+
+    <section class="legend">
+      <h2>Legend</h2>
+      <div><span class="sw" style="background:#2b2b30"></span> human ink (graphite)</div>
+      <div><span class="sw" style="background:#1f4fd1"></span> robot ink (Chung's blue)</div>
+      <div><span class="sw" style="background:var(--pos)"></span> memory value positive</div>
+      <div><span class="sw" style="background:var(--neg)"></span> memory value negative</div>
+      <div><span class="sw" style="background:linear-gradient(90deg,hsl(130,75%,42%),hsl(65,75%,42%),hsl(0,75%,42%))"></span> surprise (low → high)</div>
+      <div><span class="sw" style="background:var(--down)"></span> error flowing back in time</div>
+      <div><span class="sw" style="background:var(--act)"></span> pen lift · gate opening</div>
+      <p class="hint">Hover the memory tape to travel in time; click a row to colour the drawing by that neuron.
+        Keys: <b>s</b> step, <b>t</b> train, <b>d</b> draw, <b>space</b> next phase.</p>
+    </section>
+  </aside>
+
+  <!-- ================================================================ center -->
+  <section id="center">
+    <div class="toolbar">
+      <button id="anim-step" class="primary">▶ Animate one training step</button>
+      <label class="check"><input id="pause-phases" type="checkbox"> pause after each phase</label>
+      <button id="next-phase" class="hidden">Next phase ⏵</button>
+      <label class="inline">speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+      <span class="sep"></span>
+      <button id="train-toggle">⏵ Train continuously</button>
+      <label class="inline">batches / frame <input id="steps-per-frame" type="range" min="1" max="40" value="10"><b id="spf-label">10</b></label>
+    </div>
+    <div class="toolbar">
+      <button id="generate" class="primary">🤖 Let it draw</button>
+      <label class="inline">temperature <input id="temperature" type="range" min="0.1" max="1.5" step="0.05" value="0.6"><b id="temp-label"></b></label>
+      <label class="inline">length <select id="gen-steps"><option value="150">short</option><option value="350" selected>medium</option><option value="800">long</option></select></label>
+      <span class="sep"></span>
+      <label class="check" title="After each of your strokes, the robot answers with one of its own"><input id="duet" type="checkbox" checked> ✍️ duet: it answers my strokes</label>
+      <button id="clear-paper" title="Clear the paper">🗑 clear</button>
+      <button id="save-mine" title="Add your strokes on the paper to the archive “My drawings”">💾 add my drawing to the archive</button>
+    </div>
+
+    <div id="canvas-wrap" class="drawing-wrap">
+      <canvas id="net"></canvas>
+      <div id="overlay" class="hidden"></div>
+    </div>
+
+    <div class="phases">
+      <span data-phase="input">① Pen steps</span>
+      <span data-phase="forward">② Reading through time</span>
+      <span data-phase="loss">③ Surprise</span>
+      <span data-phase="backward">④ Backprop through time</span>
+      <span data-phase="update">⑤ Weight update</span>
+    </div>
+    <div id="explain"></div>
+  </section>
+
+  <!-- ================================================================ right -->
+  <aside id="right">
+    <section>
+      <h2>Progress</h2>
+      <div class="stats">
+        <div><span>steps</span><b id="st-step">0</b></div>
+        <div><span>pen steps read</span><b id="st-points">0</b></div>
+        <div><span>parameters</span><b id="st-params">–</b></div>
+        <div><span>train loss</span><b id="st-loss">–</b></div>
+        <div><span>val loss</span><b id="st-val">–</b></div>
+        <div><span>archive</span><b id="st-archive">–</b></div>
+      </div>
+      <canvas id="chart"></canvas>
+      <p class="hint"><span style="color:var(--loss)">━ train</span> &nbsp; <span style="color:var(--acc)">━ validation</span>
+        (average surprise per pen step on drawings it never trained on – lower is better)</p>
+    </section>
+
+    <section>
+      <h2>Its sketchbook right now</h2>
+      <div id="sketchbook"></div>
+      <p class="hint" id="sketch-hint">Drawings the network makes on its own, from a random starting point.</p>
+      <button id="more-sketches" class="small">↻ more</button>
+    </section>
+
+    <section>
+      <h2>Recurrent weights Wh</h2>
+      <p class="hint">How the old memory feeds into the new one (rows: h(t−1), columns: h(t)). This matrix is the “recurrence”.</p>
+      <canvas id="weights"></canvas>
+    </section>
+  </aside>
+</main>
+
+<div id="tooltip" class="hidden"></div>
+
+<div id="story" class="hidden">
+  <article>
+    <button id="story-close" class="small">✕ close</button>
+    <h1>Drawing with a memory</h1>
+    <p class="lead">How a <b>recurrent neural network</b> (RNN) can learn the gestures of an artist –
+      explained along Sougwen Chung's <i>Drawing Operations Unit: Generation 2 – MEMORY</i> (2017).</p>
+
+    <h2>1 · The work</h2>
+    <p>Sougwen Chung draws together with robotic arms she calls <b>D.O.U.G.</b> (Drawing Operations Unit: Generation …).
+      The first generation (<i>MIMICRY</i>, 2015) <b>watched</b> her through a camera and mirrored her movements in real time.
+      For the second generation, <i>MEMORY</i> (2017, first shown at the NTT InterCommunication Center in Tokyo), the arm's behaviour was
+      generated by a <b>recurrent neural network trained on her own drawings</b> – an archive spanning about two decades of her practice.
+      As the studio put it: <i>the first generation watched; MEMORY remembers.</i></p>
+    <p>In performance, Chung draws and the arm answers with marks learned from her archive; the two respond to each other.
+      Chung has said there were particular ways of mark-making the robot would keep <i>returning</i> to – an echo of her own hand.
+      In 2022 the Victoria and Albert Museum acquired the work, including the trained model and its dataset – described as the
+      first AI model collected by a major museum.</p>
+
+    <h2>2 · Why a <i>recurrent</i> network?</h2>
+    <p>The other pages of this app look at a whole thing at once: an image (Images tab), or – in the tiny GPT – a name,
+      where every letter can look back at all earlier letters. A drawing, however, is made in <b>time</b>: a hand moves,
+      slows down, curls, lifts, starts again. A recurrent network reads exactly this: <b>one small pen movement after the other</b>.</p>
+    <p>Its trick is a <b>memory</b> <code>h</code>: a short list of numbers (here 8–128). At every step the network takes
+      the new movement <i>and</i> its memory of everything before, and produces an updated memory. The memory is then
+      passed on to the next step – that is the loop (“recurrence”) you see in the middle of the page. Because the memory
+      is small, it cannot store the whole drawing; it has to learn what is worth remembering: Am I inside a curl? Which
+      direction have I been turning? How long since the pen last lifted?</p>
+
+    <h2>3 · From an archive of drawings to numbers</h2>
+    <p>The network never sees images. Every line is cut into equally short steps, and each step becomes
+      <code>(dx, dy, pen lifted?)</code> – a little arrow plus the information whether the pen left the paper.
+      A drawing becomes a long sentence in an alphabet of gestures. (The famous models of the time – Alex Graves' handwriting
+      network, 2013, and Google's <i>sketch-rnn</i>, 2017 – used exactly this representation.)</p>
+
+    <h2>4 · What it predicts: a cloud, not a point</h2>
+    <p>After each step the network guesses the <b>next</b> step. It does not give one answer but a <b>cloud of
+      possibilities</b> – a few soft “bumps” of probability (a <i>mixture density network</i>), plus the probability of
+      lifting the pen. That is important for art: a hand could go here or there; both are “in style”.</p>
+
+    <h2>5 · How it learns</h2>
+    <p>Learning means: read stretches of drawings from the archive, and at every step measure the <b>surprise</b> –
+      how little probability the cloud gave to what the hand really did. Then every weight is nudged so that the surprise
+      would have been smaller. To find out <i>which</i> weights to blame, the error is sent backwards – through the network
+      and <b>back through time</b> (“backpropagation through time”).</p>
+    <p>Here a classic problem appears: the error signal gets weaker with every step it travels back (the <b>vanishing gradient</b>).
+      A simple RNN therefore learns short rhythms but forgets the larger shape. The <b>LSTM</b> (Hochreiter &amp; Schmidhuber, 1997)
+      adds <i>gates</i> – learned switches that decide what to keep, what to write and what to show – so that memories can survive
+      for many steps. Compare both on the “Spirals” archive: a spiral can only be drawn if you remember where its centre is.</p>
+
+    <h2>6 · How it draws</h2>
+    <p>To draw, the network rolls the dice from its own cloud, moves the pen there, feeds this move back in as the next input,
+      and repeats. The <b>temperature</b> controls the dice: low = careful, repetitive, the most typical marks; high = wild,
+      surprising, sometimes broken. In the <b>duet</b> mode you draw a stroke, the network first <i>reads</i> it (its memory now
+      contains your gesture), then continues – its answer is conditioned on you. That is the core of Chung's performances:
+      not a machine that replaces the hand, but a <i>relation</i> between two ways of drawing.</p>
+
+    <h2>7 · Things to try</h2>
+    <ol>
+      <li>Build an LSTM on “Loops”, look at its sketchbook (right) before training – then train for a minute and look again.</li>
+      <li>Animate a single training step and follow the five phases. Where is the surprise highest?</li>
+      <li>Train two networks one after another on “Spirals”: simple RNN vs. LSTM. Which one finds the shape?</li>
+      <li>Mix two archives (e.g. Loops + Hatching). Does the network invent hybrids, or switch between hands?</li>
+      <li>Draw 10–20 drawings of your own, add them to “My drawings”, train only on those – and draw a duet with your own hand.</li>
+      <li>Hover the memory tape, click a neuron, and look for one that “knows” something (e.g. lights up just before a pen lift).</li>
+    </ol>
+
+    <h2>8 · Honest small print</h2>
+    <p>The exact architecture and training of D.O.U.G._2 has not been published in detail. This page shows the standard
+      approach of that time (an LSTM with a mixture density output, as in Graves 2013 and sketch-rnn) – very likely close in spirit,
+      but not a reconstruction. The archives here are computer-generated “hands”, not Chung's drawings, and the network is tiny
+      (thousands instead of millions of weights), so that it can be trained in your browser session within a minute.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Sougwen Chung, <i>MEMORY (Drawing Operations Unit: Generation 2)</i>, 2017 – <a href="https://sougwen.com/project/drawing-operations-memory" target="_blank" rel="noopener">sougwen.com</a></li>
+      <li>NTT InterCommunication Center (ICC), archive entry – <a href="https://www.ntticc.or.jp/en/archive/works/drawing-operations-unit-generation-2-memory/" target="_blank" rel="noopener">ntticc.or.jp</a></li>
+      <li>Katherine Mitchell, “The algorithmic gesture: Sougwen Chung's MEMORY”, V&amp;A blog, 2022 – <a href="https://www.vam.ac.uk/blog/digital/the-algorithmic-gesture-sougwen-chungs-memory" target="_blank" rel="noopener">vam.ac.uk</a></li>
+      <li>A. Graves, “Generating Sequences With Recurrent Neural Networks”, 2013 – <a href="https://arxiv.org/abs/1308.0850" target="_blank" rel="noopener">arXiv:1308.0850</a></li>
+      <li>D. Ha &amp; D. Eck, “A Neural Representation of Sketch Drawings” (sketch-rnn), 2017 – <a href="https://arxiv.org/abs/1704.03477" target="_blank" rel="noopener">arXiv:1704.03477</a></li>
+      <li>S. Hochreiter &amp; J. Schmidhuber, “Long Short-Term Memory”, 1997</li>
+    </ul>
+  </article>
+</div>
+
+<script type="module" src="/static/js/drawing/main.js"></script>
+</body>
+</html>
