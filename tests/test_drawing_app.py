@@ -14,6 +14,12 @@ def client(tmp_path, monkeypatch):
     return app.test_client()
 
 
+def test_pages(client):
+    for path in ["/", "/images", "/text", "/drawing", "/corpus"]:
+        assert client.get(path).status_code == 200, path
+    assert b"/drawing" in client.get("/").data
+
+
 def test_page_and_archives(client):
     assert client.get("/drawing").status_code == 200
     archives = client.get("/api/drawing/archives").get_json()["archives"]

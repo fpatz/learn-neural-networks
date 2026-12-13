@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Network Playground</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="welcome">
+<header>
+  <h1>🧠 Neural Network Playground</h1>
+  <span class="subtitle">four small experiments that open up the black box – every number visible, every step animated</span>
+</header>
+
+<div class="welcome-page">
+  <!-- ================================================================ intro -->
+  <section class="intro">
+    <div class="intro-text">
+      <h2>What is a neural network?</h2>
+      <p>A neural network is a very large, very simple calculation. It is built from thousands of tiny units –
+        <b>neurons</b> – each of which only does one thing: it takes some numbers, weighs each of them
+        (<i>this one counts a lot, that one hardly, this one negatively</i>), adds them up and passes the result on.</p>
+      <p>Nobody writes these <b>weights</b> by hand. The network starts with random ones and is shown examples:
+        it makes a guess, the guess is compared with the right answer, and every weight is nudged a tiny bit in the direction
+        that would have made the guess better. Repeated thousands of times, this is called <b>training</b> – and out of it
+        come networks that recognise pictures, write text or draw.</p>
+      <p>Each experiment below shows this loop from a different angle. You can always press
+        <b>▶ Animate one training step</b> to watch a single round in slow motion.</p>
+    </div>
+    <figure class="intro-fig">
+      <svg viewBox="0 0 360 200" role="img" aria-label="A neuron: inputs times weights, summed, passed on">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#8b97a8"/>
+          </marker>
+        </defs>
+        <g font-size="12" fill="#dfe6f0" font-family="ui-monospace, Menlo, monospace">
+          <circle cx="40" cy="40" r="16" fill="#ff9f1c" opacity=".9"/><text x="40" y="44" text-anchor="middle" fill="#111">0.9</text>
+          <circle cx="40" cy="100" r="16" fill="#ff9f1c" opacity=".35"/><text x="40" y="104" text-anchor="middle">0.2</text>
+          <circle cx="40" cy="160" r="16" fill="#ff9f1c" opacity=".7"/><text x="40" y="164" text-anchor="middle" fill="#111">0.6</text>
+          <line x1="58" y1="44" x2="186" y2="94" stroke="#ff9f1c" stroke-width="5" marker-end="url(#arr)"/>
+          <line x1="58" y1="100" x2="184" y2="100" stroke="#4cc9f0" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="58" y1="156" x2="186" y2="106" stroke="#4cc9f0" stroke-width="3.5" marker-end="url(#arr)"/>
+          <text x="110" y="52" fill="#ff9f1c">× 1.4</text>
+          <text x="110" y="94" fill="#4cc9f0">× 0.1</text>
+          <text x="104" y="150" fill="#4cc9f0">× −0.8</text>
+          <circle cx="210" cy="100" r="24" fill="#1d2430" stroke="#7c5cff" stroke-width="2.5"/>
+          <text x="210" y="105" text-anchor="middle" font-size="16">Σ</text>
+          <line x1="236" y1="100" x2="300" y2="100" stroke="#8b97a8" stroke-width="2" marker-end="url(#arr)"/>
+          <circle cx="322" cy="100" r="16" fill="#ff9f1c" opacity=".8"/><text x="322" y="104" text-anchor="middle" fill="#111">0.8</text>
+          <text x="40" y="196" text-anchor="middle" fill="#8b97a8" font-family="system-ui, -apple-system, Helvetica, sans-serif">inputs</text>
+          <text x="125" y="196" text-anchor="middle" fill="#8b97a8" font-family="system-ui, -apple-system, Helvetica, sans-serif">weights (learned)</text>
+          <text x="210" y="145" text-anchor="middle" fill="#8b97a8" font-family="system-ui, -apple-system, Helvetica, sans-serif">add up</text>
+          <text x="322" y="145" text-anchor="middle" fill="#8b97a8" font-family="system-ui, -apple-system, Helvetica, sans-serif">pass on</text>
+        </g>
+      </svg>
+      <figcaption>One neuron. Thick lines = big weights, orange = positive, blue = negative –
+        the same colours are used on every page.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================================================================ experiments -->
+  <h2 class="section-title">The experiments</h2>
+  <div class="cards">
+
+    <a class="card" href="/images">
+      <svg viewBox="0 0 300 140" role="img" aria-label="Pixels into layers of neurons into a decision">
+        <g>
+          <!-- a pixelated "3" -->
+          <g fill="#dfe6f0">
+            <rect x="22" y="22" width="12" height="12"/><rect x="34" y="22" width="12" height="12"/><rect x="46" y="22" width="12" height="12"/>
+            <rect x="58" y="34" width="12" height="12"/><rect x="34" y="46" width="12" height="12" opacity=".7"/><rect x="46" y="46" width="12" height="12"/>
+            <rect x="58" y="58" width="12" height="12"/><rect x="58" y="70" width="12" height="12"/>
+            <rect x="22" y="82" width="12" height="12"/><rect x="34" y="94" width="12" height="12"/><rect x="46" y="94" width="12" height="12"/><rect x="58" y="84" width="12" height="12" opacity=".6"/>
+          </g>
+          <rect x="18" y="18" width="56" height="82" fill="none" stroke="#2a3342"/>
+          <g stroke="#8b97a8" stroke-width=".6" opacity=".55">
+            <path d="M80 40 L140 25 M80 40 L140 60 M80 40 L140 95 M80 40 L140 125 M80 80 L140 25 M80 80 L140 60 M80 80 L140 95 M80 80 L140 125"/>
+            <path d="M150 25 L210 40 M150 60 L210 40 M150 95 L210 40 M150 125 L210 40 M150 25 L210 75 M150 60 L210 75 M150 95 L210 75 M150 125 L210 75 M150 25 L210 110 M150 60 L210 110 M150 95 L210 110 M150 125 L210 110"/>
+          </g>
+          <path d="M150 60 L210 75" stroke="#ff9f1c" stroke-width="3"/><path d="M150 95 L210 75" stroke="#4cc9f0" stroke-width="2"/>
+          <g fill="#1d2430" stroke="#7c5cff" stroke-width="1.5">
+            <circle cx="145" cy="25" r="7"/><circle cx="145" cy="60" r="7" fill="#ff9f1c"/><circle cx="145" cy="95" r="7"/><circle cx="145" cy="125" r="7"/>
+            <circle cx="215" cy="40" r="7"/><circle cx="215" cy="75" r="7" fill="#ff9f1c"/><circle cx="215" cy="110" r="7"/>
+          </g>
+          <g font-size="11" fill="#dfe6f0" font-family="system-ui, -apple-system, Helvetica, sans-serif">
+            <rect x="236" y="34" width="10" height="12" fill="#3ddc97" opacity=".3"/><text x="252" y="44">2</text>
+            <rect x="236" y="69" width="44" height="12" fill="#3ddc97"/><text x="284" y="79">3</text>
+            <rect x="236" y="104" width="6" height="12" fill="#3ddc97" opacity=".3"/><text x="252" y="114">8</text>
+          </g>
+        </g>
+      </svg>
+      <div class="card-body">
+        <div class="kicker">1 · Images</div>
+        <h3>How a network learns to see</h3>
+        <p>A network looks at handwritten digits – or photos of cats and dogs – pixel by pixel and decides what it sees.
+          You can watch every neuron light up, see the error flow backwards and the weights change.
+          Then compare a plain network with a <b>convolutional</b> one, which scans the picture with small filters,
+          the way our eyes look for edges and shapes.</p>
+        <ul class="concepts">
+          <li>neurons &amp; layers</li><li>weights</li><li>training</li><li>backpropagation</li><li>convolution</li>
+        </ul>
+        <p class="try">Try: draw a digit yourself and see whether the network recognises it.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/text">
+      <svg viewBox="0 0 300 140" role="img" aria-label="Letters attending to earlier letters">
+        <g font-family="ui-monospace, Menlo, monospace" font-size="20" text-anchor="middle">
+          <g fill="none" stroke-width="2.2">
+            <path d="M50 70 Q95 10 140 70" stroke="#ff4d8d" opacity=".55"/>
+            <path d="M95 70 Q140 25 185 70" stroke="#7c5cff"/>
+            <path d="M140 70 Q162 45 185 70" stroke="#3ddc97"/>
+            <path d="M50 70 Q117 -5 185 70" stroke="#ffe08a" opacity=".6"/>
+          </g>
+          <g fill="#1d2430" stroke="#2a3342">
+            <rect x="32" y="74" width="36" height="40" rx="5"/><rect x="77" y="74" width="36" height="40" rx="5"/>
+            <rect x="122" y="74" width="36" height="40" rx="5"/><rect x="167" y="74" width="36" height="40" rx="5" stroke="#7c5cff"/>
+          </g>
+          <g fill="#dfe6f0"><text x="50" y="101">e</text><text x="95" y="101">m</text><text x="140" y="101">m</text><text x="185" y="101">a</text></g>
+          <g font-size="11" font-family="system-ui, -apple-system, Helvetica, sans-serif" fill="#dfe6f0" text-anchor="start">
+            <text x="222" y="62" fill="#8b97a8">next letter?</text>
+            <rect x="222" y="70" width="50" height="10" fill="#3ddc97"/><text x="276" y="79">·</text>
+            <rect x="222" y="84" width="22" height="10" fill="#3ddc97" opacity=".6"/><text x="248" y="93">n</text>
+            <rect x="222" y="98" width="12" height="10" fill="#3ddc97" opacity=".4"/><text x="238" y="107">l</text>
+          </g>
+        </g>
+      </svg>
+      <div class="card-body">
+        <div class="kicker">2 · Names</div>
+        <h3>A tiny GPT invents names</h3>
+        <p>The same kind of network as behind ChatGPT, shrunk to a few thousand weights. It reads 32,000 first names
+          and learns to guess the next letter. Its trick is <b>attention</b>: every letter can look back at the earlier ones
+          and decide which matter (the coloured arcs). After half a minute of training it invents names that sound real
+          but never existed.</p>
+        <ul class="concepts">
+          <li>predicting the next symbol</li><li>attention</li><li>transformer</li><li>temperature</li>
+        </ul>
+        <p class="try">Try: type your own name and see how surprised the network is by it.</p>
+      </div>
+    </a>
+
+    <a class="card featured" href="/drawing">
+      <svg viewBox="0 0 300 140" role="img" aria-label="A robot arm draws a looping line; a memory loop feeds back">
+        <rect x="12" y="12" width="150" height="116" rx="3" fill="#f4efe6"/>
+        <path d="M24 92 C 40 40, 70 40, 58 78 C 50 104, 84 104, 86 72 C 88 42, 116 44, 108 80 C 102 104, 134 102, 140 70"
+              fill="none" stroke="#2b2b30" stroke-width="2" stroke-linecap="round"/>
+        <path d="M140 70 C 146 46, 154 56, 150 74" fill="none" stroke="#1f4fd1" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M150 74 L 186 20 L 214 4" stroke="#465060" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+        <circle cx="186" cy="20" r="4.5" fill="#465060"/><circle cx="150" cy="74" r="2.6" fill="#1f4fd1"/>
+        <g font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="11" fill="#dfe6f0">
+          <rect x="198" y="62" width="62" height="34" rx="6" fill="#1d2430" stroke="#7c5cff" stroke-width="1.5"/>
+          <text x="229" y="83" text-anchor="middle">memory h</text>
+          <path d="M260 79 C 290 79, 290 118, 229 118 C 168 118, 168 79, 196 79" fill="none" stroke="#7c5cff" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="229" y="134" text-anchor="middle" fill="#8b97a8" font-size="9.5">passed on to the next step</text>
+        </g>
+      </svg>
+      <div class="card-body">
+        <div class="kicker">3 · Drawing memory <span class="badge">Sougwen Chung</span></div>
+        <h3>A network that remembers a hand</h3>
+        <p>In <i>Drawing Operations Unit: Generation 2 – MEMORY</i> (2017) the artist Sougwen Chung drew together with
+          a robotic arm whose movements came from a <b>recurrent neural network</b> trained on her own drawings.
+          Here a small network of that kind reads drawings pen stroke by pen stroke, carrying a <b>memory</b> from one
+          moment to the next – and then draws on its own, or answers your strokes in a duet.</p>
+        <ul class="concepts">
+          <li>sequences in time</li><li>memory / recurrence</li><li>LSTM</li><li>style</li><li>human–machine collaboration</li>
+        </ul>
+        <p class="try">Start with <b>📖 The story behind this page</b>, then draw a stroke and let the robot answer.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/corpus" id="card-corpus">
+      <svg viewBox="0 0 300 140" role="img" aria-label="Documents become text coloured by confidence">
+        <g>
+          <rect x="22" y="26" width="58" height="76" rx="3" fill="#1d2430" stroke="#2a3342" transform="rotate(-6 51 64)"/>
+          <rect x="30" y="22" width="58" height="76" rx="3" fill="#232b39" stroke="#2a3342"/>
+          <g stroke="#8b97a8" stroke-width="2" opacity=".6">
+            <path d="M38 36 H80 M38 46 H76 M38 56 H80 M38 66 H70 M38 76 H78 M38 86 H64"/>
+          </g>
+          <path d="M100 62 H128" stroke="#8b97a8" stroke-width="2"/><path d="M124 56 L132 62 L124 68" fill="#8b97a8"/>
+          <g font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="13">
+            <rect x="142" y="38" width="38" height="18" rx="3" fill="#3ddc97" opacity=".35"/><text x="146" y="51" fill="#dfe6f0">The</text>
+            <rect x="183" y="38" width="44" height="18" rx="3" fill="#3ddc97" opacity=".25"/><text x="187" y="51" fill="#dfe6f0">image</text>
+            <rect x="230" y="38" width="22" height="18" rx="3" fill="#ffe08a" opacity=".35"/><text x="234" y="51" fill="#dfe6f0">is</text>
+            <rect x="142" y="62" width="34" height="18" rx="3" fill="#ffe08a" opacity=".3"/><text x="146" y="75" fill="#dfe6f0">not</text>
+            <rect x="179" y="62" width="22" height="18" rx="3" fill="#3ddc97" opacity=".3"/><text x="183" y="75" fill="#dfe6f0">a</text>
+            <rect x="204" y="62" width="64" height="18" rx="3" fill="#ff6b6b" opacity=".45"/><text x="208" y="75" fill="#dfe6f0">window</text>
+          </g>
+          <text x="142" y="104" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="9.5" fill="#8b97a8">green: expected · red: surprise</text>
+        </g>
+      </svg>
+      <div class="card-body">
+        <div class="kicker">4 · Your library <span class="badge muted">advanced</span></div>
+        <h3>A real (small) GPT on your own texts</h3>
+        <p>A bigger language model, trained in a few minutes on the papers and books of a personal library.
+          No inner workings here – instead you see what it writes, how confident it is about every word, and how its
+          text changes from gibberish to something that sounds like the library, checkpoint by checkpoint.</p>
+        <ul class="concepts">
+          <li>language models</li><li>tokens</li><li>surprise</li><li>training over time</li>
+        </ul>
+        <p class="try" id="corpus-note">Needs a Mac with Apple silicon and a prepared text collection.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- ================================================================ shared ideas -->
+  <h2 class="section-title">Ideas you will meet on every page</h2>
+  <dl class="glossary">
+    <div><dt>Weights</dt><dd>The numbers inside the network – everything it “knows” is stored in them.
+      A network starts with random weights and knows nothing.</dd></div>
+    <div><dt>Loss / surprise</dt><dd>How wrong a guess was, as a single number. Training means making this number
+      smaller. Green = small, red = large.</dd></div>
+    <div><dt>Backpropagation</dt><dd>Sending the error backwards through the network to find out how much each weight
+      was to blame. Shown in pink.</dd></div>
+    <div><dt>Training step</dt><dd>One round of guess → compare → nudge all weights. Thousands of such tiny steps add up
+      to learning.</dd></div>
+    <div><dt>Validation</dt><dd>Checking the network on examples it never trained on: has it learned the general pattern,
+      or only memorised the examples?</dd></div>
+    <div><dt>Temperature</dt><dd>When a network makes something new, it rolls dice from its own guesses.
+      Low temperature = safe and repetitive; high = surprising and wild.</dd></div>
+  </dl>
+
+  <p class="footer-note">Everything runs on this computer – nothing is sent to the internet. The networks are tiny on
+    purpose (thousands of weights instead of billions), so that each one trains in a minute and every number can be shown.</p>
+</div>
+
+<script type="module">
+  // grey out the library experiment when it cannot run on this computer
+  try {
+    const s = await (await fetch("/api/corpus/status")).json();
+    const note = document.getElementById("corpus-note");
+    if (!s.mlx) {
+      document.getElementById("card-corpus").classList.add("unavailable");
+      note.textContent = "Not available on this computer: it needs a Mac with Apple silicon (M1 or newer).";
+    } else if (!s.prepared && !s.source_exists) {
+      document.getElementById("card-corpus").classList.add("unavailable");
+      note.textContent = "Not set up on this computer: there is no text collection to train on yet.";
+    }
+  } catch {
+    /* leave the card as it is */
+  }
+</script>
+</body>
+</html>

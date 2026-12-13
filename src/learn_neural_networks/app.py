@@ -299,7 +299,11 @@ def create_app() -> Flask:
 
     @app.get("/")
     def index():
-        return send_from_directory(STATIC_DIR, "index.html")
+        return send_from_directory(STATIC_DIR, "welcome.html")
+
+    @app.get("/images")
+    def images_page():
+        return send_from_directory(STATIC_DIR, "images.html")
 
     @app.get("/text")
     def text_page():

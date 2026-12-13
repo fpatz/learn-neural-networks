@@ -3,7 +3,16 @@
 A small Python web app that shows **how a neural network learns**. A tiny image
 (e.g. a handwritten digit, or a cat/dog photo) is down-sampled to a few pixels,
 fed into the input neurons on the left, passed through an architecture you pick,
-and classified by the output layer on the right. Every stage of training is animated:
+and classified by the output layer on the right.
+
+The start page (`/`) is a welcome page: a short explanation of what a neural network is,
+one illustrated card per experiment (images `/images`, names `/text`, drawing memory
+`/drawing`, your library `/corpus`) and a glossary of ideas shared by all pages. Every
+experiment page links back to it.
+
+### Image mode (`/images`)
+
+Every stage of training is animated:
 
 1. **Input**: the image is flattened into one number per input neuron.
 2. **Forward pass**: weighted sums `z = Σ a·w + b`, activations, softmax.
@@ -92,6 +101,16 @@ uv run learn-neural-networks          # → http://127.0.0.1:5050
 uv run learn-neural-networks --port 8000 --host 0.0.0.0
 ```
 
+On a Mac without any developer tools, one line in the Terminal app installs
+[uv](https://docs.astral.sh/uv/) (no admin password, no Xcode/git needed), downloads the
+project from GitHub to `~/learn-neural-networks`, starts it and opens the browser. It also puts a
+*Neural Network Playground* launcher on the Desktop, which updates and starts the
+playground on a double-click. Running it again is safe:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fpatz/learn-neural-networks/main/scripts/install-mac.sh | bash
+```
+
 The datasets are downloaded on first use, from the UI:
 
 | dataset | classes | download | notes |
@@ -140,7 +159,8 @@ src/learn_neural_networks/
   corpus_app.py  JSON API of the library mode (/api/corpus/…), launches training processes
   datasets.py  download, cache, crop & area-resample to res×res
   app.py       Flask JSON API (one in-memory training session)
-  static/      index.html, style.css,
+  static/      welcome.html, style.css,
+               images.html,
                js/{main,netview,animator,cnnview,cnnanimator,panels,common}.js
                text.html, js/text/{main,view,animator,panels}.js
                drawing.html, js/drawing/{main,view,animator}.js
